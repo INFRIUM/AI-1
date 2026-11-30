@@ -1,0 +1,587 @@
+﻿dataset,experiment_id,source_record,damage_state,date,temperature_c,note
+hbta,HBTA_R01,MVS_P1_DS1_SM_Y_01,DS1,2020-09-23,12,
+hbta,HBTA_R02,MVS_P1_DS1_SM_Z_01,DS1,2020-09-23,12,
+hbta,HBTA_R03,MVS_P2_DS1_NM_Z_01,DS1,2020-09-27,14,
+hbta,HBTA_R04,MVS_P2_DS1_SM_Y_01,DS1,2020-09-27,14,
+hbta,HBTA_R05,MVS_P2_DS1_SM_Z_01,DS1,2020-09-27,14,
+hbta,HBTA_R06,MVS_P1_DS2_SM_Y_01,DS2,2020-09-23,10,
+hbta,HBTA_R07,MVS_P1_DS2_SM_Z_01,DS2,2020-09-23,10,
+hbta,HBTA_R08,MVS_P2_DS2_NM_Z_01,DS2,2020-09-28,13,
+hbta,HBTA_R09,MVS_P2_DS2_SM_Y_01,DS2,2020-09-28,16,
+hbta,HBTA_R10,MVS_P2_DS2_SM_Z_01,DS2,2020-09-28,15,
+hbta,HBTA_R11,MVS_P1_DS3_SM_Y_01,DS3,2020-09-23,10,
+hbta,HBTA_R12,MVS_P1_DS3_SM_Z_01,DS3,2020-09-23,10,
+hbta,HBTA_R13,MVS_P2_DS3_NM_Z_01,DS3,2020-09-28,21,
+hbta,HBTA_R14,MVS_P2_DS3_SM_Y_01,DS3,2020-09-28,20,
+hbta,HBTA_R15,MVS_P2_DS3_SM_Z_01,DS3,2020-09-28,21,
+hbta,HBTA_R16,MVS_P1_DS4_SM_Y_01,DS4,2020-09-23,10,
+hbta,HBTA_R17,MVS_P1_DS4_SM_Z_01,DS4,2020-09-23,10,
+hbta,HBTA_R18,MVS_P2_DS4_NM_Z_01,DS4,2020-09-28,22,
+hbta,HBTA_R19,MVS_P2_DS4_SM_Y_01,DS4,2020-09-28,19,
+hbta,HBTA_R20,MVS_P2_DS4_SM_Z_01,DS4,2020-09-28,21,
+hbta,HBTA_R21,MVS_P1_DS5_SM_Y_01,DS5,2020-09-24,9,
+hbta,HBTA_R22,MVS_P1_DS5_SM_Z_01,DS5,2020-09-24,9,
+hbta,HBTA_R23,MVS_P2_DS5_NM_Z_01,DS5,2020-09-27,13,
+hbta,HBTA_R24,MVS_P2_DS5_SM_Y_01,DS5,2020-09-27,13,
+hbta,HBTA_R25,MVS_P2_DS5_SM_Z_01,DS5,2020-09-27,13,
+hbta,HBTA_R26,MVS_P1_DS6_SM_Y_01,DS6,2020-09-24,11,
+hbta,HBTA_R27,MVS_P1_DS6_SM_Z_01,DS6,2020-09-24,11,
+hbta,HBTA_R28,MVS_P2_DS6_NM_Z_01,DS6,2020-09-27,13,
+hbta,HBTA_R29,MVS_P2_DS6_SM_Y_01,DS6,2020-09-27,13,
+hbta,HBTA_R30,MVS_P2_DS6_SM_Z_01,DS6,2020-09-27,13,
+hbta,HBTA_R31,MVS_P1_DS7_SM_Y_01,DS7,2020-09-24,12,
+hbta,HBTA_R32,MVS_P1_DS7_SM_Z_01,DS7,2020-09-24,12,
+hbta,HBTA_R33,MVS_P2_DS7_NM_Z_01,DS7,2020-09-27,13,
+hbta,HBTA_R34,MVS_P2_DS7_SM_Y_01,DS7,2020-09-27,13,
+hbta,HBTA_R35,MVS_P2_DS7_SM_Z_01,DS7,2020-09-27,13,
+hbta,HBTA_R36,MVS_P1_DS8_SM_Y_01,DS8,2020-09-24,15,
+hbta,HBTA_R37,MVS_P1_DS8_SM_Z_01,DS8,2020-09-24,15,
+hbta,HBTA_R38,MVS_P2_DS8_NM_Z_01,DS8,2020-09-27,11,
+hbta,HBTA_R39,MVS_P2_DS8_SM_Y_01,DS8,2020-09-27,12,
+hbta,HBTA_R40,MVS_P2_DS8_SM_Z_01,DS8,2020-09-27,12,
+hbta,HBTA_R41,MVS_P1_UDS_SM_Y_01,UDS,2020-09-23,15,
+hbta,HBTA_R42,MVS_P1_UDS_SM_Y_02,UDS,2020-09-22,11,
+hbta,HBTA_R43,MVS_P1_UDS_SM_Z_01,UDS,2020-09-23,15,
+hbta,HBTA_R44,MVS_P1_UDS_SM_Z_02,UDS,2020-09-22,11,
+hbta,HBTA_R45,MVS_P2_UDS_NM_Z_01,UDS,2020-09-27,13,
+hbta,HBTA_R46,MVS_P2_UDS_NM_Z_02,UDS,2020-09-22,10,
+hbta,HBTA_R47,MVS_P2_UDS_SM_Y_01,UDS,2020-09-27,14,
+hbta,HBTA_R48,MVS_P2_UDS_SM_Y_02,UDS,2020-09-22,10,
+hbta,HBTA_R49,MVS_P2_UDS_SM_Z_01,UDS,2020-09-27,13,
+hbta,HBTA_R50,MVS_P2_UDS_SM_Z_02,UDS,2020-09-22,10,
+old_ada,OLDADA_0001,VBA INT 30km #8,INT,,,정상
+old_ada,OLDADA_0002,VBA DMG1 40km #1,DMG1,,,T1(경간 중앙 수직재) 절반 절단
+old_ada,OLDADA_0003,VBA RCV 40km #2,RCV,,,"T1 보수 후 (회복 불완전, 오경보 계산에서 제외)"
+old_ada,OLDADA_0004,VBA INT 40km #3,INT,,,정상
+old_ada,OLDADA_0005,VBA INT 30km #9,INT,,,정상
+old_ada,OLDADA_0006,VBA RCV 40km #8,RCV,,,"T1 보수 후 (회복 불완전, 오경보 계산에서 제외)"
+old_ada,OLDADA_0007,VBA DMG2 40km #9,DMG2,,,T1 완전 절단
+old_ada,OLDADA_0008,VBA RCV 40km #1,RCV,,,"T1 보수 후 (회복 불완전, 오경보 계산에서 제외)"
+old_ada,OLDADA_0009,VBA INT 40km #8,INT,,,정상
+old_ada,OLDADA_0010,VBA RCV 40km #4,RCV,,,"T1 보수 후 (회복 불완전, 오경보 계산에서 제외)"
+old_ada,OLDADA_0011,VBA DMG3 40km #9,DMG3,,,T2(5/8 지점 수직재) 완전 절단 + T1 보수 후 잔여 손상 (다중 손상)
+old_ada,OLDADA_0012,VBA DMG2 40km #1,DMG2,,,T1 완전 절단
+old_ada,OLDADA_0013,VBA INT 40km #2,INT,,,정상
+old_ada,OLDADA_0014,VBA INT 30km #11,INT,,,정상
+old_ada,OLDADA_0015,VBA RCV 40km #5,RCV,,,"T1 보수 후 (회복 불완전, 오경보 계산에서 제외)"
+old_ada,OLDADA_0016,VBA INT 40km #7,INT,,,정상
+old_ada,OLDADA_0017,VBA DMG3 40km #3,DMG3,,,T2(5/8 지점 수직재) 완전 절단 + T1 보수 후 잔여 손상 (다중 손상)
+old_ada,OLDADA_0018,VBA DMG2 40km #4,DMG2,,,T1 완전 절단
+old_ada,OLDADA_0019,VBA DMG2 40km #10,DMG2,,,T1 완전 절단
+old_ada,OLDADA_0020,VBA DMG1 40km #6,DMG1,,,T1(경간 중앙 수직재) 절반 절단
+old_ada,OLDADA_0021,VBA RCV 40km #10,RCV,,,"T1 보수 후 (회복 불완전, 오경보 계산에서 제외)"
+old_ada,OLDADA_0022,VBA RCV 40km #7,RCV,,,"T1 보수 후 (회복 불완전, 오경보 계산에서 제외)"
+old_ada,OLDADA_0023,VBA INT 30km #2,INT,,,정상
+old_ada,OLDADA_0024,VBA INT 30km #1,INT,,,정상
+old_ada,OLDADA_0025,VBA INT 30km #4,INT,,,정상
+old_ada,OLDADA_0026,VBA DMG1 40km #12,DMG1,,,T1(경간 중앙 수직재) 절반 절단
+old_ada,OLDADA_0027,VBA RCV 40km #3,RCV,,,"T1 보수 후 (회복 불완전, 오경보 계산에서 제외)"
+old_ada,OLDADA_0028,VBA DMG1 40km #7,DMG1,,,T1(경간 중앙 수직재) 절반 절단
+old_ada,OLDADA_0029,VBA INT 40km #10,INT,,,정상
+old_ada,OLDADA_0030,VBA INT 50km #4,INT,,,정상
+old_ada,OLDADA_0031,VBA INT 30km #3,INT,,,정상
+old_ada,OLDADA_0032,VBA DMG2 40km #2,DMG2,,,T1 완전 절단
+old_ada,OLDADA_0033,VBA INT 40km #4,INT,,,정상
+old_ada,OLDADA_0034,VBA DMG3 40km #7,DMG3,,,T2(5/8 지점 수직재) 완전 절단 + T1 보수 후 잔여 손상 (다중 손상)
+old_ada,OLDADA_0035,VBA DMG3 40km #1,DMG3,,,T2(5/8 지점 수직재) 완전 절단 + T1 보수 후 잔여 손상 (다중 손상)
+old_ada,OLDADA_0036,VBA DMG1 40km #4,DMG1,,,T1(경간 중앙 수직재) 절반 절단
+old_ada,OLDADA_0037,VBA RCV 40km #9,RCV,,,"T1 보수 후 (회복 불완전, 오경보 계산에서 제외)"
+old_ada,OLDADA_0038,VBA INT 40km #1,INT,,,정상
+old_ada,OLDADA_0039,VBA RCV 40km #6,RCV,,,"T1 보수 후 (회복 불완전, 오경보 계산에서 제외)"
+old_ada,OLDADA_0040,VBA INT 30km #10,INT,,,정상
+old_ada,OLDADA_0041,VBA DMG1 40km #2,DMG1,,,T1(경간 중앙 수직재) 절반 절단
+old_ada,OLDADA_0042,VBA DMG3 40km #2,DMG3,,,T2(5/8 지점 수직재) 완전 절단 + T1 보수 후 잔여 손상 (다중 손상)
+old_ada,OLDADA_0043,VBA DMG3 40km #6,DMG3,,,T2(5/8 지점 수직재) 완전 절단 + T1 보수 후 잔여 손상 (다중 손상)
+old_ada,OLDADA_0044,VBA DMG1 40km #11,DMG1,,,T1(경간 중앙 수직재) 절반 절단
+old_ada,OLDADA_0045,VBA DMG1 40km #5,DMG1,,,T1(경간 중앙 수직재) 절반 절단
+old_ada,OLDADA_0046,VBA INT 50km #1,INT,,,정상
+old_ada,OLDADA_0047,VBA DMG1 40km #3,DMG1,,,T1(경간 중앙 수직재) 절반 절단
+old_ada,OLDADA_0048,VBA DMG1 40km #8,DMG1,,,T1(경간 중앙 수직재) 절반 절단
+old_ada,OLDADA_0049,VBA DMG3 40km #4,DMG3,,,T2(5/8 지점 수직재) 완전 절단 + T1 보수 후 잔여 손상 (다중 손상)
+old_ada,OLDADA_0050,VBA DMG2 40km #8,DMG2,,,T1 완전 절단
+old_ada,OLDADA_0051,VBA DMG2 40km #5,DMG2,,,T1 완전 절단
+old_ada,OLDADA_0052,VBA DMG3 40km #8,DMG3,,,T2(5/8 지점 수직재) 완전 절단 + T1 보수 후 잔여 손상 (다중 손상)
+old_ada,OLDADA_0053,VBA INT 40km #6,INT,,,정상
+old_ada,OLDADA_0054,VBA DMG1 40km #10,DMG1,,,T1(경간 중앙 수직재) 절반 절단
+old_ada,OLDADA_0055,VBA DMG2 40km #3,DMG2,,,T1 완전 절단
+old_ada,OLDADA_0056,VBA INT 50km #3,INT,,,정상
+old_ada,OLDADA_0057,VBA INT 50km #2,INT,,,정상
+old_ada,OLDADA_0058,VBA INT 30km #5,INT,,,정상
+old_ada,OLDADA_0059,VBA INT 50km #5,INT,,,정상
+old_ada,OLDADA_0060,VBA INT 40km #9,INT,,,정상
+old_ada,OLDADA_0061,VBA INT 30km #6,INT,,,정상
+old_ada,OLDADA_0062,VBA DMG2 40km #6,DMG2,,,T1 완전 절단
+old_ada,OLDADA_0063,VBA INT 30km #7,INT,,,정상
+old_ada,OLDADA_0064,VBA DMG2 40km #7,DMG2,,,T1 완전 절단
+old_ada,OLDADA_0065,VBA DMG3 40km #5,DMG3,,,T2(5/8 지점 수직재) 완전 절단 + T1 보수 후 잔여 손상 (다중 손상)
+old_ada,OLDADA_0066,VBA DMG3 40km #10,DMG3,,,T2(5/8 지점 수직재) 완전 절단 + T1 보수 후 잔여 손상 (다중 손상)
+old_ada,OLDADA_0067,VBA INT 40km #5,INT,,,정상
+old_ada,OLDADA_0068,VBA DMG1 40km #9,DMG1,,,T1(경간 중앙 수직재) 절반 절단
+vanersborg,VAN_0001,2023_02_20T03_10_53,PRE,2023-02-20,,파단 전
+vanersborg,VAN_0002,2023_02_20T03_17_23,PRE,2023-02-20,,파단 전
+vanersborg,VAN_0003,2023_02_20T19_17_06,PRE,2023-02-20,,파단 전
+vanersborg,VAN_0004,2023_02_20T20_35_06,PRE,2023-02-20,,파단 전
+vanersborg,VAN_0005,2023_02_21T07_54_28,PRE,2023-02-21,,파단 전
+vanersborg,VAN_0006,2023_02_21T08_13_01,PRE,2023-02-21,,파단 전
+vanersborg,VAN_0007,2023_02_22T09_24_10,PRE,2023-02-22,,파단 전
+vanersborg,VAN_0008,2023_02_22T22_32_32,PRE,2023-02-22,,파단 전
+vanersborg,VAN_0009,2023_02_23T18_53_51,PRE,2023-02-23,,파단 전
+vanersborg,VAN_0010,2023_02_23T19_36_06,PRE,2023-02-23,,파단 전
+vanersborg,VAN_0011,2023_02_24T00_25_20,PRE,2023-02-24,,파단 전
+vanersborg,VAN_0012,2023_02_24T02_36_19,PRE,2023-02-24,,파단 전
+vanersborg,VAN_0013,2023_02_24T22_03_44,PRE,2023-02-24,,파단 전
+vanersborg,VAN_0014,2023_02_25T00_31_17,PRE,2023-02-25,,파단 전
+vanersborg,VAN_0015,2023_02_25T16_06_05,PRE,2023-02-25,,파단 전
+vanersborg,VAN_0016,2023_02_25T16_36_07,PRE,2023-02-25,,파단 전
+vanersborg,VAN_0017,2023_02_25T17_05_27,PRE,2023-02-25,,파단 전
+vanersborg,VAN_0018,2023_02_26T04_59_38,PRE,2023-02-26,,파단 전
+vanersborg,VAN_0019,2023_02_26T10_00_52,PRE,2023-02-26,,파단 전
+vanersborg,VAN_0020,2023_02_26T15_54_39,PRE,2023-02-26,,파단 전
+vanersborg,VAN_0021,2023_02_26T17_06_09,PRE,2023-02-26,,파단 전
+vanersborg,VAN_0022,2023_02_27T02_03_39,PRE,2023-02-27,,파단 전
+vanersborg,VAN_0023,2023_02_27T21_30_30,PRE,2023-02-27,,파단 전
+vanersborg,VAN_0024,2023_02_27T22_57_22,PRE,2023-02-27,,파단 전
+vanersborg,VAN_0025,2023_02_28T00_18_41,PRE,2023-02-28,,파단 전
+vanersborg,VAN_0026,2023_02_28T03_24_30,PRE,2023-02-28,,파단 전
+vanersborg,VAN_0027,2023_02_28T16_35_21,PRE,2023-02-28,,파단 전
+vanersborg,VAN_0028,2023_02_28T17_09_51,PRE,2023-02-28,,파단 전
+vanersborg,VAN_0029,2023_02_28T19_44_00,PRE,2023-02-28,,파단 전
+vanersborg,VAN_0030,2023_03_01T08_13_28,PRE,2023-03-01,,파단 전
+vanersborg,VAN_0031,2023_03_01T08_36_16,PRE,2023-03-01,,파단 전
+vanersborg,VAN_0032,2023_03_01T08_56_17,PRE,2023-03-01,,파단 전
+vanersborg,VAN_0033,2023_03_01T15_35_59,PRE,2023-03-01,,파단 전
+vanersborg,VAN_0034,2023_03_01T18_38_39,PRE,2023-03-01,,파단 전
+vanersborg,VAN_0035,2023_03_01T19_12_13,PRE,2023-03-01,,파단 전
+vanersborg,VAN_0036,2023_03_01T21_02_04,PRE,2023-03-01,,파단 전
+vanersborg,VAN_0037,2023_03_01T21_22_59,PRE,2023-03-01,,파단 전
+vanersborg,VAN_0038,2023_03_02T03_25_29,PRE,2023-03-02,,파단 전
+vanersborg,VAN_0039,2023_03_02T07_37_21,PRE,2023-03-02,,파단 전
+vanersborg,VAN_0040,2023_03_02T22_43_19,PRE,2023-03-02,,파단 전
+vanersborg,VAN_0041,2023_03_03T13_53_24,PRE,2023-03-03,,파단 전
+vanersborg,VAN_0042,2023_03_03T16_33_49,PRE,2023-03-03,,파단 전
+vanersborg,VAN_0043,2023_03_03T17_54_02,PRE,2023-03-03,,파단 전
+vanersborg,VAN_0044,2023_03_03T19_33_51,PRE,2023-03-03,,파단 전
+vanersborg,VAN_0045,2023_03_04T08_34_34,PRE,2023-03-04,,파단 전
+vanersborg,VAN_0046,2023_03_04T13_06_33,PRE,2023-03-04,,파단 전
+vanersborg,VAN_0047,2023_03_04T16_52_57,PRE,2023-03-04,,파단 전
+vanersborg,VAN_0048,2023_03_05T05_52_22,PRE,2023-03-05,,파단 전
+vanersborg,VAN_0049,2023_03_05T19_30_10,PRE,2023-03-05,,파단 전
+vanersborg,VAN_0050,2023_03_05T23_37_24,PRE,2023-03-05,,파단 전
+vanersborg,VAN_0051,2023_03_06T13_33_15,PRE,2023-03-06,,파단 전
+vanersborg,VAN_0052,2023_03_06T17_53_36,PRE,2023-03-06,,파단 전
+vanersborg,VAN_0053,2023_03_07T06_37_08,PRE,2023-03-07,,파단 전
+vanersborg,VAN_0054,2023_03_08T06_25_19,PRE,2023-03-08,,파단 전
+vanersborg,VAN_0055,2023_03_08T14_34_30,PRE,2023-03-08,,파단 전
+vanersborg,VAN_0056,2023_03_09T13_03_18,PRE,2023-03-09,,파단 전
+vanersborg,VAN_0057,2023_03_09T21_53_28,PRE,2023-03-09,,파단 전
+vanersborg,VAN_0058,2023_03_09T23_45_25,DUR,2023-03-09,,파단 중 (2023-03-09 23:45 이벤트)
+vanersborg,VAN_0059,2023_03_10T08_34_30,POST,2023-03-10,,파단 후 (균형추 트러스 하현재 균열)
+vanersborg,VAN_0060,2023_03_10T17_37_28,POST,2023-03-10,,파단 후 (균형추 트러스 하현재 균열)
+vanersborg,VAN_0061,2023_03_10T20_51_26,POST,2023-03-10,,파단 후 (균형추 트러스 하현재 균열)
+vanersborg,VAN_0062,2023_03_11T16_36_25,POST,2023-03-11,,파단 후 (균형추 트러스 하현재 균열)
+vanersborg,VAN_0063,2023_03_11T17_53_02,POST,2023-03-11,,파단 후 (균형추 트러스 하현재 균열)
+vanersborg,VAN_0064,2023_03_11T18_34_51,POST,2023-03-11,,파단 후 (균형추 트러스 하현재 균열)
+ponte_moesa,MOESA_AMB_1,AMB_1,DS0,26.11.2019,,"Setup 1 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_2,AMB_2,DS1,26.11.2019,,"Setup 1 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_3,AMB_3,DS1,26.11.2019,,"Setup 2 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_4,AMB_4,DS1,26.11.2019,,"Setup 2 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_5,AMB_5,DS2,26.11.2019,,"Setup 2 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_6,AMB_6,DS2,26.11.2019,,"Setup 2 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_7,AMB_7,DS2,26.11.2019,,"Setup 3 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_8,AMB_8,DS2,26.11.2019,,"Setup 4 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_9,AMB_9,DS2,26.11.2019,,"Setup 6 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_10,AMB_10,DS2,26.11.2019,,"Setup 1 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_11,AMB_11,DS2,27.11.2019,,"Setup 1 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_12,AMB_12,DS2,27.11.2019,,"Setup 1 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_13,AMB_13,DS2,27.11.2019,,"Setup 2 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_14,AMB_14,DS2,27.11.2019,,"Setup 3 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_15,AMB_15,DS2,27.11.2019,,"Setup 4 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_16,AMB_16,DS2,27.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_17,AMB_17,DS2,27.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_18,AMB_18,DS2,27.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_19,AMB_19,DS3,27.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_20,AMB_20,DS3,27.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_21,AMB_21,DS3,28.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_22,AMB_22,DS3,28.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_23,AMB_23,DS3,28.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_24,AMB_24,DS3,28.11.2019,,"Setup 4 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_25,AMB_25,DS3,28.11.2019,,"Setup 4 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_26,AMB_26,DS3,28.11.2019,,"Setup 4 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_27,AMB_27,DS3,28.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_28,AMB_28,DS3,28.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_29,AMB_29,DS3,28.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_30,AMB_30,DS3,28.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_31,AMB_31,DS4,28.11.2019,,"Setup 4 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_32,AMB_32,DS4,28.11.2019,,"Setup 4 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_33,AMB_33,DS4,28.11.2019,,"Setup 4 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_34,AMB_34,DS5,28.11.2019,,"Setup 4 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_35,AMB_35,DS5,28.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_36,AMB_36,DS5,28.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_37,AMB_37,DS6,28.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_38,AMB_38,DS6,28.11.2019,,"Setup 4 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_39,AMB_39,DS6,28.11.2019,,"Setup 3 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_40,AMB_40,DS6,28.11.2019,,"Setup 6 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_41,AMB_41,DS6,28.11.2019,,"Setup 2 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_42,AMB_42,DS6,28.11.2019,,"Setup 1 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_43,AMB_43,DS6,28.11.2019,,"Setup 1 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_44,AMB_44,DS6,29.11.2019,,"Setup 1 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_45,AMB_45,DS6,29.11.2019,,"Setup 1 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_46,AMB_46,DS6,29.11.2019,,"Setup 1 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_47,AMB_47,DS7,29.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+ponte_moesa,MOESA_AMB_48,AMB_48,DS7,29.11.2019,,"Setup 5 (DS2 = 기준 상태, 실제 무손상 아님)"
+lumo,LUMO_20200801,SHMTS_20200801 1시간 평균,N1,2020-08-01,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200802,SHMTS_20200802 1시간 평균,N1,2020-08-02,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200803,SHMTS_20200803 1시간 평균,N1,2020-08-03,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200804,SHMTS_20200804 1시간 평균,N1,2020-08-04,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200805,SHMTS_20200805 1시간 평균,N1,2020-08-05,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200806,SHMTS_20200806 1시간 평균,N1,2020-08-06,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200807,SHMTS_20200807 1시간 평균,N1,2020-08-07,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200808,SHMTS_20200808 1시간 평균,N1,2020-08-08,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200809,SHMTS_20200809 1시간 평균,N1,2020-08-09,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200810,SHMTS_20200810 1시간 평균,N1,2020-08-10,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200811,SHMTS_20200811 1시간 평균,N1,2020-08-11,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200812,SHMTS_20200812 1시간 평균,N1,2020-08-12,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200813,SHMTS_20200813 1시간 평균,N1,2020-08-13,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200814,SHMTS_20200814 1시간 평균,N1,2020-08-14,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200815,SHMTS_20200815 1시간 평균,N1,2020-08-15,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200816,SHMTS_20200816 1시간 평균,N1,2020-08-16,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200817,SHMTS_20200817 1시간 평균,N1,2020-08-17,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200818,SHMTS_20200818 1시간 평균,N1,2020-08-18,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200819,SHMTS_20200819 1시간 평균,N1,2020-08-19,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200820,SHMTS_20200820 1시간 평균,N1,2020-08-20,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200821,SHMTS_20200821 1시간 평균,N1,2020-08-21,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200822,SHMTS_20200822 1시간 평균,N1,2020-08-22,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200823,SHMTS_20200823 1시간 평균,N1,2020-08-23,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200824,SHMTS_20200824 1시간 평균,N1,2020-08-24,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200825,SHMTS_20200825 1시간 평균,N1,2020-08-25,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200826,SHMTS_20200826 1시간 평균,N1,2020-08-26,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200827,SHMTS_20200827 1시간 평균,N1,2020-08-27,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200828,SHMTS_20200828 1시간 평균,N1,2020-08-28,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200829,SHMTS_20200829 1시간 평균,N1,2020-08-29,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200830,SHMTS_20200830 1시간 평균,N1,2020-08-30,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200831,SHMTS_20200831 1시간 평균,N1,2020-08-31,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200901,SHMTS_20200901 1시간 평균,N1,2020-09-01,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200902,SHMTS_20200902 1시간 평균,N1,2020-09-02,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200903,SHMTS_20200903 1시간 평균,N1,2020-09-03,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200904,SHMTS_20200904 1시간 평균,N1,2020-09-04,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200905,SHMTS_20200905 1시간 평균,N1,2020-09-05,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200906,SHMTS_20200906 1시간 평균,N1,2020-09-06,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200907,SHMTS_20200907 1시간 평균,N1,2020-09-07,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200908,SHMTS_20200908 1시간 평균,N1,2020-09-08,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200909,SHMTS_20200909 1시간 평균,N1,2020-09-09,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200910,SHMTS_20200910 1시간 평균,N1,2020-09-10,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200911,SHMTS_20200911 1시간 평균,N1,2020-09-11,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200912,SHMTS_20200912 1시간 평균,N1,2020-09-12,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200913,SHMTS_20200913 1시간 평균,N1,2020-09-13,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200914,SHMTS_20200914 1시간 평균,N1,2020-09-14,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200915,SHMTS_20200915 1시간 평균,N1,2020-09-15,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200916,SHMTS_20200916 1시간 평균,N1,2020-09-16,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200917,SHMTS_20200917 1시간 평균,N1,2020-09-17,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200918,SHMTS_20200918 1시간 평균,N1,2020-09-18,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200919,SHMTS_20200919 1시간 평균,N1,2020-09-19,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200920,SHMTS_20200920 1시간 평균,N1,2020-09-20,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200921,SHMTS_20200921 1시간 평균,N1,2020-09-21,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200922,SHMTS_20200922 1시간 평균,N1,2020-09-22,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200923,SHMTS_20200923 1시간 평균,N1,2020-09-23,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200924,SHMTS_20200924 1시간 평균,N1,2020-09-24,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200925,SHMTS_20200925 1시간 평균,N1,2020-09-25,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200926,SHMTS_20200926 1시간 평균,N1,2020-09-26,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200927,SHMTS_20200927 1시간 평균,N1,2020-09-27,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200928,SHMTS_20200928 1시간 평균,N1,2020-09-28,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200929,SHMTS_20200929 1시간 평균,N1,2020-09-29,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20200930,SHMTS_20200930 1시간 평균,N1,2020-09-30,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201001,SHMTS_20201001 1시간 평균,N1,2020-10-01,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201002,SHMTS_20201002 1시간 평균,N1,2020-10-02,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201003,SHMTS_20201003 1시간 평균,N1,2020-10-03,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201004,SHMTS_20201004 1시간 평균,N1,2020-10-04,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201005,SHMTS_20201005 1시간 평균,N1,2020-10-05,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201006,SHMTS_20201006 1시간 평균,N1,2020-10-06,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201007,SHMTS_20201007 1시간 평균,N1,2020-10-07,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201008,SHMTS_20201008 1시간 평균,N1,2020-10-08,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201009,SHMTS_20201009 1시간 평균,N1,2020-10-09,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201014,SHMTS_20201014 1시간 평균,DAM6_111,2020-10-14,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201015,SHMTS_20201015 1시간 평균,DAM6_111,2020-10-15,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201016,SHMTS_20201016 1시간 평균,DAM6_111,2020-10-16,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201017,SHMTS_20201017 1시간 평균,DAM6_111,2020-10-17,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201018,SHMTS_20201018 1시간 평균,DAM6_111,2020-10-18,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201019,SHMTS_20201019 1시간 평균,DAM6_111,2020-10-19,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201020,SHMTS_20201020 1시간 평균,DAM6_111,2020-10-20,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201021,SHMTS_20201021 1시간 평균,DAM6_111,2020-10-21,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201022,SHMTS_20201022 1시간 평균,DAM6_111,2020-10-22,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201023,SHMTS_20201023 1시간 평균,DAM6_111,2020-10-23,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201024,SHMTS_20201024 1시간 평균,DAM6_111,2020-10-24,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201025,SHMTS_20201025 1시간 평균,DAM6_111,2020-10-25,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201026,SHMTS_20201026 1시간 평균,DAM6_111,2020-10-26,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201027,SHMTS_20201027 1시간 평균,DAM6_111/N2,2020-10-27,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201028,SHMTS_20201028 1시간 평균,N2,2020-10-28,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201029,SHMTS_20201029 1시간 평균,N2,2020-10-29,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201030,SHMTS_20201030 1시간 평균,N2,2020-10-30,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201031,SHMTS_20201031 1시간 평균,N2,2020-10-31,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201101,SHMTS_20201101 1시간 평균,N2,2020-11-01,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201102,SHMTS_20201102 1시간 평균,N2,2020-11-02,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201103,SHMTS_20201103 1시간 평균,N2,2020-11-03,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201104,SHMTS_20201104 1시간 평균,N2,2020-11-04,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201105,SHMTS_20201105 1시간 평균,N2,2020-11-05,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201106,SHMTS_20201106 1시간 평균,N2,2020-11-06,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201107,SHMTS_20201107 1시간 평균,N2,2020-11-07,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201108,SHMTS_20201108 1시간 평균,N2,2020-11-08,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201109,SHMTS_20201109 1시간 평균,DAM4_111/N2,2020-11-09,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201110,SHMTS_20201110 1시간 평균,DAM4_111,2020-11-10,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201111,SHMTS_20201111 1시간 평균,DAM4_111,2020-11-11,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201112,SHMTS_20201112 1시간 평균,DAM4_111,2020-11-12,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201113,SHMTS_20201113 1시간 평균,DAM4_111,2020-11-13,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201114,SHMTS_20201114 1시간 평균,DAM4_111,2020-11-14,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201115,SHMTS_20201115 1시간 평균,DAM4_111,2020-11-15,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201116,SHMTS_20201116 1시간 평균,DAM4_111,2020-11-16,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201117,SHMTS_20201117 1시간 평균,DAM4_111,2020-11-17,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201118,SHMTS_20201118 1시간 평균,DAM4_111,2020-11-18,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201119,SHMTS_20201119 1시간 평균,DAM4_111,2020-11-19,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201120,SHMTS_20201120 1시간 평균,DAM4_111,2020-11-20,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201121,SHMTS_20201121 1시간 평균,DAM4_111,2020-11-21,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201122,SHMTS_20201122 1시간 평균,DAM4_111,2020-11-22,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201123,SHMTS_20201123 1시간 평균,DAM4_111,2020-11-23,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201124,SHMTS_20201124 1시간 평균,DAM4_111/N3,2020-11-24,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201125,SHMTS_20201125 1시간 평균,N3,2020-11-25,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201126,SHMTS_20201126 1시간 평균,N3,2020-11-26,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201127,SHMTS_20201127 1시간 평균,N3,2020-11-27,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201128,SHMTS_20201128 1시간 평균,N3,2020-11-28,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201129,SHMTS_20201129 1시간 평균,N3,2020-11-29,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201130,SHMTS_20201130 1시간 평균,N3,2020-11-30,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201201,SHMTS_20201201 1시간 평균,N3,2020-12-01,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201202,SHMTS_20201202 1시간 평균,N3,2020-12-02,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201203,SHMTS_20201203 1시간 평균,N3,2020-12-03,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201204,SHMTS_20201204 1시간 평균,N3,2020-12-04,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201205,SHMTS_20201205 1시간 평균,N3,2020-12-05,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201206,SHMTS_20201206 1시간 평균,N3,2020-12-06,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201207,SHMTS_20201207 1시간 평균,N3,2020-12-07,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201208,SHMTS_20201208 1시간 평균,N3,2020-12-08,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201209,SHMTS_20201209 1시간 평균,N3,2020-12-09,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201210,SHMTS_20201210 1시간 평균,N3,2020-12-10,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201211,SHMTS_20201211 1시간 평균,N3,2020-12-11,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201212,SHMTS_20201212 1시간 평균,N3,2020-12-12,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201213,SHMTS_20201213 1시간 평균,N3,2020-12-13,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201214,SHMTS_20201214 1시간 평균,N3,2020-12-14,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201215,SHMTS_20201215 1시간 평균,N3,2020-12-15,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201216,SHMTS_20201216 1시간 평균,N3,2020-12-16,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201217,SHMTS_20201217 1시간 평균,N3,2020-12-17,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201218,SHMTS_20201218 1시간 평균,N3,2020-12-18,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201219,SHMTS_20201219 1시간 평균,N3,2020-12-19,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201220,SHMTS_20201220 1시간 평균,N3,2020-12-20,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201221,SHMTS_20201221 1시간 평균,N3,2020-12-21,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201222,SHMTS_20201222 1시간 평균,N3,2020-12-22,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201223,SHMTS_20201223 1시간 평균,N3,2020-12-23,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201224,SHMTS_20201224 1시간 평균,N3,2020-12-24,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201225,SHMTS_20201225 1시간 평균,N3,2020-12-25,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201226,SHMTS_20201226 1시간 평균,N3,2020-12-26,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201227,SHMTS_20201227 1시간 평균,N3,2020-12-27,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201228,SHMTS_20201228 1시간 평균,N3,2020-12-28,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201229,SHMTS_20201229 1시간 평균,N3,2020-12-29,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201230,SHMTS_20201230 1시간 평균,N3,2020-12-30,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20201231,SHMTS_20201231 1시간 평균,N3,2020-12-31,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210101,SHMTS_20210101 1시간 평균,N3,2021-01-01,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210102,SHMTS_20210102 1시간 평균,N3,2021-01-02,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210103,SHMTS_20210103 1시간 평균,N3,2021-01-03,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210104,SHMTS_20210104 1시간 평균,N3,2021-01-04,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210105,SHMTS_20210105 1시간 평균,N3,2021-01-05,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210106,SHMTS_20210106 1시간 평균,N3,2021-01-06,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210107,SHMTS_20210107 1시간 평균,N3,2021-01-07,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210108,SHMTS_20210108 1시간 평균,N3,2021-01-08,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210109,SHMTS_20210109 1시간 평균,N3,2021-01-09,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210110,SHMTS_20210110 1시간 평균,N3,2021-01-10,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210111,SHMTS_20210111 1시간 평균,N3,2021-01-11,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210112,SHMTS_20210112 1시간 평균,N3,2021-01-12,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210113,SHMTS_20210113 1시간 평균,N3,2021-01-13,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210114,SHMTS_20210114 1시간 평균,N3,2021-01-14,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210115,SHMTS_20210115 1시간 평균,N3,2021-01-15,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210116,SHMTS_20210116 1시간 평균,N3,2021-01-16,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210117,SHMTS_20210117 1시간 평균,N3,2021-01-17,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210123,SHMTS_20210123 1시간 평균,N3,2021-01-23,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210124,SHMTS_20210124 1시간 평균,N3,2021-01-24,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210125,SHMTS_20210125 1시간 평균,N3,2021-01-25,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210126,SHMTS_20210126 1시간 평균,N3,2021-01-26,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210127,SHMTS_20210127 1시간 평균,N3,2021-01-27,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210128,SHMTS_20210128 1시간 평균,N3,2021-01-28,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210129,SHMTS_20210129 1시간 평균,N3,2021-01-29,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210130,SHMTS_20210130 1시간 평균,N3,2021-01-30,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210131,SHMTS_20210131 1시간 평균,N3,2021-01-31,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210201,SHMTS_20210201 1시간 평균,N3,2021-02-01,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210202,SHMTS_20210202 1시간 평균,N3,2021-02-02,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210203,SHMTS_20210203 1시간 평균,N3,2021-02-03,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210204,SHMTS_20210204 1시간 평균,N3,2021-02-04,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210205,SHMTS_20210205 1시간 평균,N3,2021-02-05,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210206,SHMTS_20210206 1시간 평균,N3,2021-02-06,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210207,SHMTS_20210207 1시간 평균,N3,2021-02-07,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210208,SHMTS_20210208 1시간 평균,N3,2021-02-08,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210209,SHMTS_20210209 1시간 평균,N3,2021-02-09,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210210,SHMTS_20210210 1시간 평균,N3,2021-02-10,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210211,SHMTS_20210211 1시간 평균,N3,2021-02-11,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210212,SHMTS_20210212 1시간 평균,N3,2021-02-12,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210213,SHMTS_20210213 1시간 평균,N3,2021-02-13,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210214,SHMTS_20210214 1시간 평균,N3,2021-02-14,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210215,SHMTS_20210215 1시간 평균,N3,2021-02-15,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210216,SHMTS_20210216 1시간 평균,N3,2021-02-16,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210217,SHMTS_20210217 1시간 평균,N3,2021-02-17,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210218,SHMTS_20210218 1시간 평균,N3,2021-02-18,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210219,SHMTS_20210219 1시간 평균,N3,2021-02-19,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210220,SHMTS_20210220 1시간 평균,N3,2021-02-20,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210221,SHMTS_20210221 1시간 평균,N3,2021-02-21,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210222,SHMTS_20210222 1시간 평균,N3,2021-02-22,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210223,SHMTS_20210223 1시간 평균,N3,2021-02-23,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210224,SHMTS_20210224 1시간 평균,N3,2021-02-24,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210225,SHMTS_20210225 1시간 평균,N3,2021-02-25,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210226,SHMTS_20210226 1시간 평균,N3,2021-02-26,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210227,SHMTS_20210227 1시간 평균,N3,2021-02-27,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210228,SHMTS_20210228 1시간 평균,N3,2021-02-28,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210301,SHMTS_20210301 1시간 평균,N3,2021-03-01,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210302,SHMTS_20210302 1시간 평균,N3,2021-03-02,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210303,SHMTS_20210303 1시간 평균,N3,2021-03-03,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210304,SHMTS_20210304 1시간 평균,N3,2021-03-04,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210305,SHMTS_20210305 1시간 평균,N3,2021-03-05,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210306,SHMTS_20210306 1시간 평균,N3,2021-03-06,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210307,SHMTS_20210307 1시간 평균,N3,2021-03-07,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210308,SHMTS_20210308 1시간 평균,N3,2021-03-08,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210309,SHMTS_20210309 1시간 평균,N3,2021-03-09,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210310,SHMTS_20210310 1시간 평균,N3,2021-03-10,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210311,SHMTS_20210311 1시간 평균,N3,2021-03-11,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210312,SHMTS_20210312 1시간 평균,N3,2021-03-12,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210313,SHMTS_20210313 1시간 평균,N3,2021-03-13,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210314,SHMTS_20210314 1시간 평균,N3,2021-03-14,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210315,SHMTS_20210315 1시간 평균,N3,2021-03-15,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210316,SHMTS_20210316 1시간 평균,N3,2021-03-16,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210317,SHMTS_20210317 1시간 평균,N3,2021-03-17,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210318,SHMTS_20210318 1시간 평균,DAM3_111/N3,2021-03-18,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210319,SHMTS_20210319 1시간 평균,DAM3_111,2021-03-19,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210320,SHMTS_20210320 1시간 평균,DAM3_111,2021-03-20,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210321,SHMTS_20210321 1시간 평균,DAM3_111,2021-03-21,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210322,SHMTS_20210322 1시간 평균,DAM3_111,2021-03-22,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210323,SHMTS_20210323 1시간 평균,DAM3_111,2021-03-23,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210324,SHMTS_20210324 1시간 평균,DAM3_111,2021-03-24,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210325,SHMTS_20210325 1시간 평균,DAM3_111,2021-03-25,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210326,SHMTS_20210326 1시간 평균,DAM3_111,2021-03-26,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210327,SHMTS_20210327 1시간 평균,DAM3_111,2021-03-27,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210328,SHMTS_20210328 1시간 평균,DAM3_111,2021-03-28,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210329,SHMTS_20210329 1시간 평균,DAM3_111,2021-03-29,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210330,SHMTS_20210330 1시간 평균,DAM3_111,2021-03-30,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210331,SHMTS_20210331 1시간 평균,DAM3_111,2021-03-31,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210401,SHMTS_20210401 1시간 평균,DAM3_111,2021-04-01,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210402,SHMTS_20210402 1시간 평균,DAM3_111,2021-04-02,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210403,SHMTS_20210403 1시간 평균,DAM3_111,2021-04-03,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210404,SHMTS_20210404 1시간 평균,DAM3_111,2021-04-04,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210405,SHMTS_20210405 1시간 평균,DAM3_111,2021-04-05,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210406,SHMTS_20210406 1시간 평균,DAM3_111,2021-04-06,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210407,SHMTS_20210407 1시간 평균,DAM3_111,2021-04-07,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210408,SHMTS_20210408 1시간 평균,DAM3_111,2021-04-08,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210409,SHMTS_20210409 1시간 평균,DAM3_111,2021-04-09,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210410,SHMTS_20210410 1시간 평균,DAM3_111,2021-04-10,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210411,SHMTS_20210411 1시간 평균,DAM3_111,2021-04-11,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210412,SHMTS_20210412 1시간 평균,DAM3_111,2021-04-12,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210413,SHMTS_20210413 1시간 평균,DAM3_111,2021-04-13,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210414,SHMTS_20210414 1시간 평균,DAM3_111,2021-04-14,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210415,SHMTS_20210415 1시간 평균,DAM3_111,2021-04-15,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210416,SHMTS_20210416 1시간 평균,DAM3_111,2021-04-16,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210417,SHMTS_20210417 1시간 평균,DAM3_111,2021-04-17,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210418,SHMTS_20210418 1시간 평균,DAM3_111,2021-04-18,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210419,SHMTS_20210419 1시간 평균,DAM3_111,2021-04-19,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210420,SHMTS_20210420 1시간 평균,DAM3_111/N4,2021-04-20,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210421,SHMTS_20210421 1시간 평균,N4,2021-04-21,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210422,SHMTS_20210422 1시간 평균,N4,2021-04-22,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210423,SHMTS_20210423 1시간 평균,N4,2021-04-23,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210424,SHMTS_20210424 1시간 평균,N4,2021-04-24,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210425,SHMTS_20210425 1시간 평균,N4,2021-04-25,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210426,SHMTS_20210426 1시간 평균,N4,2021-04-26,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210427,SHMTS_20210427 1시간 평균,N4,2021-04-27,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210428,SHMTS_20210428 1시간 평균,N4,2021-04-28,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210429,SHMTS_20210429 1시간 평균,N4,2021-04-29,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210430,SHMTS_20210430 1시간 평균,N4,2021-04-30,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210501,SHMTS_20210501 1시간 평균,N4,2021-05-01,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210502,SHMTS_20210502 1시간 평균,N4,2021-05-02,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210503,SHMTS_20210503 1시간 평균,N4,2021-05-03,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210504,SHMTS_20210504 1시간 평균,DAM6_010/N4,2021-05-04,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210505,SHMTS_20210505 1시간 평균,DAM6_010,2021-05-05,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210506,SHMTS_20210506 1시간 평균,DAM6_010,2021-05-06,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210507,SHMTS_20210507 1시간 평균,DAM6_010,2021-05-07,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210508,SHMTS_20210508 1시간 평균,DAM6_010,2021-05-08,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210509,SHMTS_20210509 1시간 평균,DAM6_010,2021-05-09,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210510,SHMTS_20210510 1시간 평균,DAM6_010,2021-05-10,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210511,SHMTS_20210511 1시간 평균,DAM6_010,2021-05-11,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210512,SHMTS_20210512 1시간 평균,DAM6_010,2021-05-12,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210513,SHMTS_20210513 1시간 평균,DAM6_010,2021-05-13,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210514,SHMTS_20210514 1시간 평균,DAM6_010,2021-05-14,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210515,SHMTS_20210515 1시간 평균,DAM6_010,2021-05-15,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210516,SHMTS_20210516 1시간 평균,DAM6_010,2021-05-16,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210517,SHMTS_20210517 1시간 평균,DAM6_010,2021-05-17,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210518,SHMTS_20210518 1시간 평균,DAM6_010,2021-05-18,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210519,SHMTS_20210519 1시간 평균,DAM6_010/N5,2021-05-19,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210520,SHMTS_20210520 1시간 평균,N5,2021-05-20,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210521,SHMTS_20210521 1시간 평균,N5,2021-05-21,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210522,SHMTS_20210522 1시간 평균,N5,2021-05-22,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210523,SHMTS_20210523 1시간 평균,N5,2021-05-23,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210524,SHMTS_20210524 1시간 평균,N5,2021-05-24,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210525,SHMTS_20210525 1시간 평균,N5,2021-05-25,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210526,SHMTS_20210526 1시간 평균,N5,2021-05-26,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210527,SHMTS_20210527 1시간 평균,N5,2021-05-27,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210528,SHMTS_20210528 1시간 평균,DAM4_010/N5,2021-05-28,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210529,SHMTS_20210529 1시간 평균,DAM4_010,2021-05-29,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210530,SHMTS_20210530 1시간 평균,DAM4_010,2021-05-30,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210531,SHMTS_20210531 1시간 평균,DAM4_010,2021-05-31,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210601,SHMTS_20210601 1시간 평균,DAM4_010,2021-06-01,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210602,SHMTS_20210602 1시간 평균,DAM4_010,2021-06-02,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210603,SHMTS_20210603 1시간 평균,DAM4_010,2021-06-03,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210604,SHMTS_20210604 1시간 평균,DAM4_010,2021-06-04,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210605,SHMTS_20210605 1시간 평균,DAM4_010,2021-06-05,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210606,SHMTS_20210606 1시간 평균,DAM4_010,2021-06-06,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210607,SHMTS_20210607 1시간 평균,DAM4_010,2021-06-07,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210608,SHMTS_20210608 1시간 평균,DAM4_010,2021-06-08,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210609,SHMTS_20210609 1시간 평균,DAM4_010,2021-06-09,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210610,SHMTS_20210610 1시간 평균,DAM4_010,2021-06-10,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210611,SHMTS_20210611 1시간 평균,DAM4_010,2021-06-11,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210612,SHMTS_20210612 1시간 평균,DAM4_010,2021-06-12,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210613,SHMTS_20210613 1시간 평균,DAM4_010,2021-06-13,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210614,SHMTS_20210614 1시간 평균,DAM4_010/N6,2021-06-14,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210615,SHMTS_20210615 1시간 평균,N6,2021-06-15,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210616,SHMTS_20210616 1시간 평균,N6,2021-06-16,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210617,SHMTS_20210617 1시간 평균,N6,2021-06-17,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210618,SHMTS_20210618 1시간 평균,N6,2021-06-18,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210619,SHMTS_20210619 1시간 평균,N6,2021-06-19,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210620,SHMTS_20210620 1시간 평균,N6,2021-06-20,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210621,SHMTS_20210621 1시간 평균,N6,2021-06-21,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210622,SHMTS_20210622 1시간 평균,N6,2021-06-22,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210623,SHMTS_20210623 1시간 평균,N6,2021-06-23,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210624,SHMTS_20210624 1시간 평균,N6,2021-06-24,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210625,SHMTS_20210625 1시간 평균,DAM3_010,2021-06-25,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210626,SHMTS_20210626 1시간 평균,DAM3_010,2021-06-26,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210627,SHMTS_20210627 1시간 평균,DAM3_010,2021-06-27,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210628,SHMTS_20210628 1시간 평균,DAM3_010,2021-06-28,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210629,SHMTS_20210629 1시간 평균,DAM3_010,2021-06-29,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210630,SHMTS_20210630 1시간 평균,DAM3_010,2021-06-30,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210701,SHMTS_20210701 1시간 평균,DAM3_010,2021-07-01,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210702,SHMTS_20210702 1시간 평균,DAM3_010,2021-07-02,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210703,SHMTS_20210703 1시간 평균,DAM3_010,2021-07-03,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210704,SHMTS_20210704 1시간 평균,DAM3_010,2021-07-04,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210705,SHMTS_20210705 1시간 평균,DAM3_010,2021-07-05,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210706,SHMTS_20210706 1시간 평균,DAM3_010,2021-07-06,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210707,SHMTS_20210707 1시간 평균,DAM3_010,2021-07-07,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210708,SHMTS_20210708 1시간 평균,DAM3_010,2021-07-08,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210709,SHMTS_20210709 1시간 평균,DAM3_010,2021-07-09,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210710,SHMTS_20210710 1시간 평균,DAM3_010,2021-07-10,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210711,SHMTS_20210711 1시간 평균,DAM3_010,2021-07-11,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210712,SHMTS_20210712 1시간 평균,DAM3_010/N7,2021-07-12,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210713,SHMTS_20210713 1시간 평균,N7,2021-07-13,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210714,SHMTS_20210714 1시간 평균,N7,2021-07-14,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210715,SHMTS_20210715 1시간 평균,N7,2021-07-15,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210716,SHMTS_20210716 1시간 평균,N7,2021-07-16,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210717,SHMTS_20210717 1시간 평균,N7,2021-07-17,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210718,SHMTS_20210718 1시간 평균,N7,2021-07-18,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210719,SHMTS_20210719 1시간 평균,N7,2021-07-19,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210720,SHMTS_20210720 1시간 평균,N7,2021-07-20,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210721,SHMTS_20210721 1시간 평균,N7,2021-07-21,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210722,SHMTS_20210722 1시간 평균,N7,2021-07-22,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210723,SHMTS_20210723 1시간 평균,N7,2021-07-23,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210724,SHMTS_20210724 1시간 평균,N7,2021-07-24,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210725,SHMTS_20210725 1시간 평균,N7,2021-07-25,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210726,SHMTS_20210726 1시간 평균,N7,2021-07-26,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210727,SHMTS_20210727 1시간 평균,N7,2021-07-27,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210728,SHMTS_20210728 1시간 평균,N7,2021-07-28,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210729,SHMTS_20210729 1시간 평균,N7,2021-07-29,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210730,SHMTS_20210730 1시간 평균,N7,2021-07-30,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"
+lumo,LUMO_20210731,SHMTS_20210731 1시간 평균,N7,2021-07-31,,"N = 정상 구간, DAMx_111 큰 손상, DAMx_010 작은 손상"

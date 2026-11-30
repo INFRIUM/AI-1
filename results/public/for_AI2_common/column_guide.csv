@@ -14,8 +14,17 @@ ai1_status,판정 유효 / 판정 보류,,공통
 hold,판정 보류 여부,,공통
 hold_reason,보류 이유 (보류 아니면 비움),,공통
 top_sensor,점수를 정한 지표·센서,,공통
-ai1_role,AI① 역할: train(기준) / calib / test_normal / damage / report. 정답이 아니라 AI① 평가 역할,,공통
+ai1_role,AI① 평가 역할: train(기준) / calib / test_normal / damage / report. 정답은 experiment_labels.csv,,공통
+ai1_validation,모델 검증 상태 (조건표): 개발 시험 / 참고용 / 통과 못 함,,공통
 ind_*,"모델이 쓴 지표값 (모델마다 다름, column_guide 참고)",모델별,공통
+anomaly_score,AR(5) 계수의 마할라노비스 거리 제곱 (10.24초 Window),,A_HBTA_ARMSD
+ai1_model_version,"1.0-40ch / 1.0-2sensor + R1·R2(같은 날 정상) / R3(다른 날 정상, 기준은 UDS1만)",,A_HBTA_ARMSD
+anomaly_score,"max(|Δf_a|, |Δf_b|), 가진 조건별 기준 대비 고유진동수 변화율 (측정 1개 판정)",%,A2_HBTA_FREQ
+ind_excitation,가진 조건 (위치_방식_방향). 같은 조건끼리만 비교,,A2_HBTA_FREQ
+anomaly_score,"1 − TAC, 세 센서 쌍 평균 (10분 묶음, 크기 |T|)",,E1_MOESA_TAC
+window_start_us,측정 시작 + 묶음 순번 × 10분 (유효 구간 기준이라 근사),µs,E1_MOESA_TAC
+anomaly_score,"MEWMA T² (조건부 PCA 재구성 변형률, 1시간)",,D1_LUMO_CPCA_MEWMA
+ind_outside_phase1_temp,학습 기간 온도 범위 밖 시간,,D1_LUMO_CPCA_MEWMA
 anomaly_score,"max(|Δf1|, |Δf2|), 정상 기준 대비 고유진동수 변화율",%,B2_OLDADA_FREEDECAY_FREQ
 ind_f1_hz / ind_f2_hz,"자유 감쇠 1·2차 고유진동수 (f1: A1+A3, f2: A1)",Hz,B2_OLDADA_FREEDECAY_FREQ
 ind_d_f1_pct / ind_d_f2_pct,"기준 대비 변화율 (부호 있음, 음수 = 낮아짐)",%,B2_OLDADA_FREEDECAY_FREQ

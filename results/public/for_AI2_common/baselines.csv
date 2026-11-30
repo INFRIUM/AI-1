@@ -1,3 +1,14 @@
 ﻿ai1_baseline_id,ai1_model,dataset,records,period,values
+A_HBTA_group1_R1,A_HBTA_ARMSD,hbta,UDS1·UDS2 앞 40 Window씩 + 잡음 증강 20배,"2020-09-22, 2020-09-27",AR(5) 계수 평균·공분산 (채널 40개 바닥 아래 z)
+A_HBTA_group1_R3,A_HBTA_ARMSD,hbta,UDS1(MVS_P2_UDS_NM_Z_01) 앞 40 Window + 잡음 증강 20배,2020-09-27,AR(5) 계수 평균·공분산 (채널 40개 바닥 아래 z)
+A_HBTA_two_sensors_R2,A_HBTA_ARMSD,hbta,UDS1·UDS2 앞 40 Window씩 + 잡음 증강 20배,"2020-09-22, 2020-09-27",AR(5) 계수 평균·공분산 (채널 AG03·AG05 y·z)
+A_HBTA_two_sensors_R3,A_HBTA_ARMSD,hbta,UDS1(MVS_P2_UDS_NM_Z_01) 앞 40 Window + 잡음 증강 20배,2020-09-27,AR(5) 계수 평균·공분산 (채널 AG03·AG05 y·z)
+A2_HBTA_P2_NM_Z,A2_HBTA_FREQ,hbta,MVS_P2_UDS_NM_Z_01,2020-09-23 (P1) / 2020-09-27 (P2),"f_a = 6.777Hz, f_b = 6.860Hz"
+A2_HBTA_P1_SM_Y,A2_HBTA_FREQ,hbta,MVS_P1_UDS_SM_Y_01,2020-09-23 (P1) / 2020-09-27 (P2),"f_a = 3.123Hz, f_b = 12.732Hz"
+A2_HBTA_P1_SM_Z,A2_HBTA_FREQ,hbta,MVS_P1_UDS_SM_Z_01,2020-09-23 (P1) / 2020-09-27 (P2),"f_a = 6.822Hz, f_b = 16.895Hz"
+A2_HBTA_P2_SM_Y,A2_HBTA_FREQ,hbta,MVS_P2_UDS_SM_Y_01,2020-09-23 (P1) / 2020-09-27 (P2),"f_a = 3.101Hz, f_b = 7.221Hz"
+A2_HBTA_P2_SM_Z,A2_HBTA_FREQ,hbta,MVS_P2_UDS_SM_Z_01,2020-09-23 (P1) / 2020-09-27 (P2),"f_a = 6.786Hz, f_b = 24.255Hz"
 B2_OLDADA_INT40_1-4,B2_OLDADA_FREEDECAY_FREQ,old_ada,INT 40km 주행 1–4회 (자유 감쇠 1–31초),측정 날짜 정보 없음 (주행 순서 1–4),"f1 = 2.9734Hz, f2 = 6.8711Hz (S2)"
 C1_VAN_F00-19,C1_VAN_OPENING_STRAIN,vanersborg,개폐 파일 0–19 (VAN_0001–VAN_0020),2023-02-20 – 2023-02-26,"기온 -2.0–5.1°C, 재하 응답 SG9 494.8, SG10 300.5µm/m (중앙값)"
+D1_LUMO_N1,D1_LUMO_CPCA_MEWMA,lumo,"정상 N1 1시간 평균 1,665시간",2020-08-01 – 2020-10-09,"온도 1.0–46.3°C, MEWMA κ=0.2, ARL0 720시간"
+E1_MOESA_AMB10,E1_MOESA_TAC,ponte_moesa,"AMB_10 (DS2) 10분 묶음, 고정 센서 1·2·3번 Z",2019-11-26 19:00 – 24:00,쌍별 평균 전달률 |T| 3–12Hz
