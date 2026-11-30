@@ -1,8 +1,8 @@
 ﻿ai1_baseline_id,ai1_model,dataset,records,period,values
-A_HBTA_group1_R1,A_HBTA_ARMSD,hbta,UDS1·UDS2 앞 40 Window씩 + 잡음 증강 20배,"2020-09-22, 2020-09-27",AR(5) 계수 평균·공분산 (채널 40개 바닥 아래 z)
-A_HBTA_group1_R3,A_HBTA_ARMSD,hbta,UDS1(MVS_P2_UDS_NM_Z_01) 앞 40 Window + 잡음 증강 20배,2020-09-27,AR(5) 계수 평균·공분산 (채널 40개 바닥 아래 z)
-A_HBTA_two_sensors_R2,A_HBTA_ARMSD,hbta,UDS1·UDS2 앞 40 Window씩 + 잡음 증강 20배,"2020-09-22, 2020-09-27",AR(5) 계수 평균·공분산 (채널 AG03·AG05 y·z)
-A_HBTA_two_sensors_R3,A_HBTA_ARMSD,hbta,UDS1(MVS_P2_UDS_NM_Z_01) 앞 40 Window + 잡음 증강 20배,2020-09-27,AR(5) 계수 평균·공분산 (채널 AG03·AG05 y·z)
+A1_HBTA_group1_R1,A1_HBTA_ARMSD,hbta,UDS1·UDS2 앞 40 Window씩 + 잡음 증강 20배,"2020-09-22, 2020-09-27",AR(5) 계수 평균·공분산 (채널 40개 바닥 아래 z)
+A1_HBTA_group1_R3,A1_HBTA_ARMSD,hbta,UDS1(MVS_P2_UDS_NM_Z_01) 앞 40 Window + 잡음 증강 20배,2020-09-27,AR(5) 계수 평균·공분산 (채널 40개 바닥 아래 z)
+A1_HBTA_two_sensors_R2,A1_HBTA_ARMSD,hbta,UDS1·UDS2 앞 40 Window씩 + 잡음 증강 20배,"2020-09-22, 2020-09-27",AR(5) 계수 평균·공분산 (채널 AG03·AG05 y·z)
+A1_HBTA_two_sensors_R3,A1_HBTA_ARMSD,hbta,UDS1(MVS_P2_UDS_NM_Z_01) 앞 40 Window + 잡음 증강 20배,2020-09-27,AR(5) 계수 평균·공분산 (채널 AG03·AG05 y·z)
 A2_HBTA_P2_NM_Z,A2_HBTA_FREQ,hbta,MVS_P2_UDS_NM_Z_01,2020-09-23 (P1) / 2020-09-27 (P2),"f_a = 6.777Hz, f_b = 6.860Hz"
 A2_HBTA_P1_SM_Y,A2_HBTA_FREQ,hbta,MVS_P1_UDS_SM_Y_01,2020-09-23 (P1) / 2020-09-27 (P2),"f_a = 3.123Hz, f_b = 12.732Hz"
 A2_HBTA_P1_SM_Z,A2_HBTA_FREQ,hbta,MVS_P1_UDS_SM_Z_01,2020-09-23 (P1) / 2020-09-27 (P2),"f_a = 6.822Hz, f_b = 16.895Hz"

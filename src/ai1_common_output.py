@@ -150,15 +150,15 @@ def a_hbta():
                     for w, sc in enumerate(v):
                         rows.append({"dataset": "hbta", "experiment_id": ids[A.RECORD[s]],
                                      "window_start_us": int(round((A.START_S + (off + w) * A.WIN / A.FS) * 1e6)),
-                                     "ai1_model": "A_HBTA_ARMSD", "ai1_model_version": ver, "ai1_apply_mode": "origin",
-                                     "ai1_baseline_id": f"A_HBTA_{g}_{run}", "anomaly_score": sc, "ai1_threshold": thr,
+                                     "ai1_model": "A1_HBTA_ARMSD", "ai1_model_version": ver, "ai1_apply_mode": "origin",
+                                     "ai1_baseline_id": f"A1_HBTA_{g}_{run}", "anomaly_score": sc, "ai1_threshold": thr,
                                      "hold": False, "hold_reason": "", "top_sensor": "",
                                      "ai1_role": "test_normal" if s.startswith("UDS") else "damage",
                                      "ai1_validation": "참고용"})
     saved = pd.read_csv(PUB / "hbta_ar_msd" / "summary.csv")
     chk = pd.DataFrame(check_rows).merge(saved, on=["run", "group"], suffixes=("", "_saved"))
     assert np.allclose(chk.false_alarm, chk.false_alarm_saved) and np.allclose(chk.missed, chk.missed_saved), "A 재계산이 저장 결과와 다름"
-    bases = [{"ai1_baseline_id": f"A_HBTA_{g}_{r}", "ai1_model": "A_HBTA_ARMSD", "dataset": "hbta",
+    bases = [{"ai1_baseline_id": f"A1_HBTA_{g}_{r}", "ai1_model": "A1_HBTA_ARMSD", "dataset": "hbta",
               "records": ("UDS1(MVS_P2_UDS_NM_Z_01) 앞 40 Window" if r == "R3" else "UDS1·UDS2 앞 40 Window씩") + " + 잡음 증강 20배",
               "period": "2020-09-27" if r == "R3" else "2020-09-22, 2020-09-27",
               "values": "AR(5) 계수 평균·공분산 (채널 " + ("40개 바닥 아래 z" if g == "group1" else "AG03·AG05 y·z") + ")"}
@@ -233,8 +233,8 @@ def d1_lumo():
 
 
 MODEL_GUIDE = [  # (모델, 열, 설명, 단위)
-    ("A_HBTA_ARMSD", "anomaly_score", "AR(5) 계수의 마할라노비스 거리 제곱 (10.24초 Window)", ""),
-    ("A_HBTA_ARMSD", "ai1_model_version", "1.0-40ch / 1.0-2sensor + R1·R2(같은 날 정상) / R3(다른 날 정상, 기준은 UDS1만)", ""),
+    ("A1_HBTA_ARMSD", "anomaly_score", "AR(5) 계수의 마할라노비스 거리 제곱 (10.24초 Window)", ""),
+    ("A1_HBTA_ARMSD", "ai1_model_version", "1.0-40ch / 1.0-2sensor + R1·R2(같은 날 정상) / R3(다른 날 정상, 기준은 UDS1만)", ""),
     ("A2_HBTA_FREQ", "anomaly_score", "max(|Δf_a|, |Δf_b|), 가진 조건별 기준 대비 고유진동수 변화율 (측정 1개 판정)", "%"),
     ("A2_HBTA_FREQ", "ind_excitation", "가진 조건 (위치_방식_방향). 같은 조건끼리만 비교", ""),
     ("E1_MOESA_TAC", "anomaly_score", "1 − TAC, 세 센서 쌍 평균 (10분 묶음, 크기 |T|)", ""),
