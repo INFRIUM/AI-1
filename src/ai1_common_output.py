@@ -186,6 +186,25 @@ def a2_hbta():
     return pd.DataFrame(rows), bases
 
 
+# ---------------------------------------------------------------- A3 HBTA 1차 횡 모드 고유진동수
+def a3_hbta():
+    ids, _ = hbta_ids()
+    r = pd.read_csv(PUB / "hbta_lateral" / "by_record.csv", keep_default_na=False)
+    r = r[r.sensors == "S2"]
+    rows = [{"dataset": "hbta", "experiment_id": ids[x.record], "window_start_us": 90_000_000,
+             "ai1_model": "A3_HBTA_LATERAL_FREQ", "ai1_model_version": "1.0", "ai1_apply_mode": "origin",
+             "ai1_baseline_id": f"A3_HBTA_{x.config}", "anomaly_score": float(x.score_pct), "ai1_threshold": 1.0,
+             "hold": str(x.hold) == "True", "hold_reason": x.hold_reason, "top_sensor": "f_L1 (AG03+AG05 y)",
+             "ai1_role": x.role, "ai1_validation": "통과 못 함",
+             "ind_f_hz": float(x.f), "ind_d_f_pct": float(x.d_pct), "ind_peak_ratio": float(x.peak_ratio),
+             "ind_excitation": x.config} for _, x in r.iterrows()]
+    bases = [{"ai1_baseline_id": f"A3_HBTA_{c}", "ai1_model": "A3_HBTA_LATERAL_FREQ", "dataset": "hbta",
+              "records": f"MVS_{c.split('_')[0]}_UDS_SM_Y_01", "period": "2020-09-23 (P1) / 2020-09-27 (P2)",
+              "values": f"f_ref = {g.f_ref.iloc[0]:.3f}Hz (1차 횡 모드)"}
+             for c, g in r.groupby("config")]
+    return pd.DataFrame(rows), bases
+
+
 # ---------------------------------------------------------------- E1 v2 Ponte Moesa 10분 1-TAC
 def e1_moesa():
     import io
@@ -237,6 +256,8 @@ MODEL_GUIDE = [  # (모델, 열, 설명, 단위)
     ("A1_HBTA_ARMSD", "ai1_model_version", "1.0-40ch / 1.0-2sensor + R1·R2(같은 날 정상) / R3(다른 날 정상, 기준은 UDS1만)", ""),
     ("A2_HBTA_FREQ", "anomaly_score", "max(|Δf_a|, |Δf_b|), 가진 조건별 기준 대비 고유진동수 변화율 (측정 1개 판정)", "%"),
     ("A2_HBTA_FREQ", "ind_excitation", "가진 조건 (위치_방식_방향). 같은 조건끼리만 비교", ""),
+    ("A3_HBTA_LATERAL_FREQ", "anomaly_score", "|Δf|, 횡방향 가진 1차 횡 모드(약 3.1Hz) 변화율 (측정 1개 판정)", "%"),
+    ("A3_HBTA_LATERAL_FREQ", "ind_peak_ratio", "탐색 대역 최대값 ÷ 중앙값 (3 미만이면 판정 보류)", ""),
     ("E1_MOESA_TAC", "anomaly_score", "1 − TAC, 세 센서 쌍 평균 (10분 묶음, 크기 |T|)", ""),
     ("E1_MOESA_TAC", "window_start_us", "측정 시작 + 묶음 순번 × 10분 (유효 구간 기준이라 근사)", "µs"),
     ("D1_LUMO_CPCA_MEWMA", "anomaly_score", "MEWMA T² (조건부 PCA 재구성 변형률, 1시간)", ""),
@@ -309,7 +330,7 @@ if __name__ == "__main__":
         print("형식 점검 통과")
         sys.exit()
     parts, bases = [], []
-    for fn in (a_hbta, a2_hbta, b2_oldada, c1_vanersborg, d1_lumo, e1_moesa):
+    for fn in (a_hbta, a2_hbta, a3_hbta, b2_oldada, c1_vanersborg, d1_lumo, e1_moesa):
         d, b = fn()
         parts.append(d)
         bases += b if isinstance(b, list) else [b]

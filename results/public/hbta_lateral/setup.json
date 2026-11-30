@@ -1,0 +1,47 @@
+{
+ "configs": [
+  "P1_SM_Y",
+  "P2_SM_Y"
+ ],
+ "ref_band_hz": [
+  2.5,
+  3.7
+ ],
+ "search_pct": 8.0,
+ "threshold_pct": 1.0,
+ "hold": {
+  "min_len_s": 300.0,
+  "edge_pct": 0.5,
+  "min_peak_ratio": 3.0,
+  "max_nan": 0.01
+ },
+ "sets": {
+  "S2": [
+   "AG03_y",
+   "AG05_y"
+  ],
+  "SAG": [
+   "AG01_y",
+   "AG02_y",
+   "AG03_y",
+   "AG04_y",
+   "AG05_y",
+   "AG06_y",
+   "AG07_y",
+   "AG08_y",
+   "AG10_y",
+   "AG11_y",
+   "AG12_y",
+   "AG13_y",
+   "AG14_y",
+   "AG15_y",
+   "AG16_y",
+   "AG17_y",
+   "AG18_y"
+  ]
+ },
+ "start_s": 90.0,
+ "nperseg": 4096,
+ "nfft": 32768,
+ "note": "개발 시험 (A2 결과를 본 뒤 정함)"
+}

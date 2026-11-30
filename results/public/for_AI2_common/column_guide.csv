@@ -21,6 +21,8 @@ anomaly_score,AR(5) 계수의 마할라노비스 거리 제곱 (10.24초 Window)
 ai1_model_version,"1.0-40ch / 1.0-2sensor + R1·R2(같은 날 정상) / R3(다른 날 정상, 기준은 UDS1만)",,A1_HBTA_ARMSD
 anomaly_score,"max(|Δf_a|, |Δf_b|), 가진 조건별 기준 대비 고유진동수 변화율 (측정 1개 판정)",%,A2_HBTA_FREQ
 ind_excitation,가진 조건 (위치_방식_방향). 같은 조건끼리만 비교,,A2_HBTA_FREQ
+anomaly_score,"|Δf|, 횡방향 가진 1차 횡 모드(약 3.1Hz) 변화율 (측정 1개 판정)",%,A3_HBTA_LATERAL_FREQ
+ind_peak_ratio,탐색 대역 최대값 ÷ 중앙값 (3 미만이면 판정 보류),,A3_HBTA_LATERAL_FREQ
 anomaly_score,"1 − TAC, 세 센서 쌍 평균 (10분 묶음, 크기 |T|)",,E1_MOESA_TAC
 window_start_us,측정 시작 + 묶음 순번 × 10분 (유효 구간 기준이라 근사),µs,E1_MOESA_TAC
 anomaly_score,"MEWMA T² (조건부 PCA 재구성 변형률, 1시간)",,D1_LUMO_CPCA_MEWMA
