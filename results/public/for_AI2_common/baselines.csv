@@ -1,0 +1,3 @@
+﻿ai1_baseline_id,ai1_model,dataset,records,period,values
+B2_OLDADA_INT40_1-4,B2_OLDADA_FREEDECAY_FREQ,old_ada,INT 40km 주행 1–4회 (자유 감쇠 1–31초),측정 날짜 정보 없음 (주행 순서 1–4),"f1 = 2.9734Hz, f2 = 6.8711Hz (S2)"
+C1_VAN_F00-19,C1_VAN_OPENING_STRAIN,vanersborg,개폐 파일 0–19 (VAN_0001–VAN_0020),2023-02-20 – 2023-02-26,"기온 -2.0–5.1°C, 재하 응답 SG9 494.8, SG10 300.5µm/m (중앙값)"
