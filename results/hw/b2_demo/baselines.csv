@@ -1,0 +1,3 @@
+﻿ai1_baseline_id,ai1_model,dataset,records,period,values,bridge
+B2HW_BOX_2026-12-04_2026-12-05,B2_HW_FREEDECAY_FREQ,hw_box,정상 충격 20회,2026-12-04 – 2026-12-05,"f1 = 34.965Hz, f2 = 139.860Hz, 날짜 간 차이 0.200%, 임계값 1.000%",BOX
+B2HW_TRUSS_2026-12-04_2026-12-05,B2_HW_FREEDECAY_FREQ,hw_truss,정상 충격 20회,2026-12-04 – 2026-12-05,"f1 = 47.952Hz, f2 = 119.880Hz, 날짜 간 차이 0.200%, 임계값 1.000%",TRUSS
