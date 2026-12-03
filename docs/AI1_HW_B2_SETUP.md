@@ -2,7 +2,7 @@
 
 작성일: 2026-12-03 · 작성: AI① · 코드: `src/ai1_hw_b2.py` · 근거: B2 공개 데이터 설정 `docs/AI1_OLDADA_FREEDECAY_SETUP.md`, 조건표 7–8절 · 관련: #25 (7314562631), HW 회신 (2026-12-01·03), AI② HW 등급 설계 v3
 
-**상태: 초안.** HW 사전 정상 충격 데이터를 받은 뒤 2절의 빈 값을 채우고 `CFG["fixed"] = True`로 커밋해 고정한다. 고정 전에는 코드가 본 측정(`--run`)을 거부한다. 고정 뒤에는 결과를 보고 설정을 바꿔 다시 돌리지 않는다. 사전 데이터는 설정 확정에만 쓰고 최종 평가에서 뺀다.
+**상태: 초안.** HW 실제 계측으로 B2 적합성을 확인한다 (2026-12-03 결정, 교수님 피드백 취지). 15주차까지 사전 데이터로 설정 고정, 본 측정과 판정은 방학 중. HW 사전 정상 충격 데이터를 받은 뒤 2절의 빈 값을 채우고 `CFG["fixed"] = True`로 커밋해 고정한다. 고정 전에는 코드가 본 측정(`--run`)을 거부한다. 고정 뒤에는 결과를 보고 설정을 바꿔 다시 돌리지 않는다. 사전 데이터는 설정 확정에만 쓰고 최종 평가에서 뺀다.
 
 ## 1. HW와 데이터
 | 항목 | 내용 |
@@ -50,7 +50,9 @@
 
 ## 5. 출력 (AI② 공통 형식)
 - `results/hw/b2/ai1_results.csv`: `dataset` = `hw_box`/`hw_truss`, `experiment_id` = 측정 파일 이름, `window_start_us` = 충격 시각, `ai1_model` = `B2_HW_FREEDECAY_FREQ`, `ai1_apply_mode` = ②기준보정, `ai1_role` = train / test_normal / damage, `hold`, `hold_reason`, `ind_f1_hz`, `ind_f2_hz`, `ind_d_f1_pct`, `ind_d_f2_pct`, `ind_decay_s`, `ind_peak_ratio1`.
-- `experiment_labels.csv`: `bridge`, `date`, `damage_level`, `reassembled`, `temperature_c` (AI② v3 요청).
+- `experiment_labels.csv`: `bridge`, `date`, `damage_level`, `damage_state`(normal/damage), `reassembled`, `temperature_c` (AI② v3 요청).
+- manifest `accel_unit`이 g이면 m/s²로 바꾼다. 실제 샘플링은 시간 열에서 계산하고, manifest `fs_hz`(설정값)는 시간 열이 없을 때만 쓴다.
+- 합성 시연: `--demo` → `results/hw/b2_demo/` (검증 아님, AI② 등급 시연용).
 - `baselines.csv`, `by_impact.csv`, `setup.json`.
 
 ## 6. 판단 기준 (AI②와 같음)

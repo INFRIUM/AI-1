@@ -7,6 +7,7 @@ HW 사전 정상 충격 데이터로 다시 정한다 (적용 방식 ② 기준 
 
 실행:
   python src/ai1_hw_b2.py --test                 → 합성 데이터 점검만
+  python src/ai1_hw_b2.py --demo                 → 합성 시연 결과를 results/hw/b2_demo/ 에 저장 (검증 아님)
   python src/ai1_hw_b2.py --pretest <폴더>        → 사전 정상 충격 데이터 분석, 설정값 제안 (판정 안 함)
   python src/ai1_hw_b2.py --run <폴더>            → 본 측정 1회 판정 → results/hw/b2/ (설정 고정 뒤에만)
 
@@ -71,18 +72,25 @@ def load_folder(folder):
     miss = need - set(man.columns)
     if miss:
         raise SystemExit(f"manifest.csv 열 없음: {sorted(miss)}")
-    for c, v in (("reassembled", 0), ("temperature_c", np.nan), ("impact_times_s", ""), ("pretest", 0)):
+    for c, v in (("reassembled", 0), ("temperature_c", np.nan), ("impact_times_s", ""), ("pretest", 0),
+                 ("accel_unit", "m/s2"), ("fs_hz", np.nan)):
         if c not in man:
             man[c] = v
     recs = []
     for _, m in man.iterrows():
         d = pd.read_csv(folder / m.file)
         x = np.stack([d[CFG["cols"][s].format(a=CFG["axis"])].to_numpy(float) for s in SENSORS], axis=1)
+        unit = str(m.accel_unit).strip().lower()
+        if unit == "g":
+            x = x * 9.80665                                  # g → m/s² (포화 기준 hold_saturation_ms2 와 단위를 맞춤)
+        elif unit not in ("m/s2", "m/s^2", "nan"):
+            raise SystemExit(f"{m.file}: accel_unit '{m.accel_unit}' (m/s2 또는 g)")
+        fs_man = float(m.fs_hz) if pd.notna(m.fs_hz) else None
         if CFG["time_col"] in d:
             t = d[CFG["time_col"]].to_numpy(float) * CFG["time_unit_s"]
-            fs = CFG["fs_hz"] or 1 / np.median(np.diff(t))
+            fs = CFG["fs_hz"] or 1 / np.median(np.diff(t))     # 실제 샘플링은 시간 열에서 (manifest fs_hz 는 설정값, 보고만)
         else:
-            fs = CFG["fs_hz"]
+            fs = CFG["fs_hz"] or fs_man
             if fs is None:
                 raise SystemExit(f"{m.file}: 시간 열도 fs_hz 도 없음")
         imp = [float(v) for v in str(m.impact_times_s).split(";") if v.strip() not in ("", "nan")]
@@ -229,7 +237,8 @@ def to_common(T, bases):
     out["ai1_anomaly"] = np.where(out.hold, None, out.score_ratio > 1)
     labels = T[["bridge", "date", "damage_level", "reassembled", "temperature_c"]].assign(
         dataset="hw_" + T.bridge.str.lower(), experiment_id=out.experiment_id,
-        window_start_us=out.window_start_us, source_record=T.file).drop_duplicates()
+        window_start_us=out.window_start_us, source_record=T.file,
+        damage_state=np.where(T.damage_level == 0, "normal", "damage")).drop_duplicates()
     return out, labels
 
 
@@ -307,6 +316,33 @@ if __name__ == "__main__":
         assert (s.xs("test_normal", level=1).anomaly <= 0.05).all(), "합성 정상 오경보"
         assert (s.xs(2, level=2).anomaly == 1).all() and (s.xs(1, level=2).anomaly >= 0.8).all(), "합성 손상 놓침"
         print("합성 데이터 점검 통과")
+        sys.exit()
+    if "--demo" in sys.argv:
+        # 합성 데이터 시연 결과를 공통 형식 파일로 남긴다 (검증 아님). AI② 등급 시연용 (#25, 2026-12-03 요청)
+        import tempfile
+        tmp = Path(tempfile.mkdtemp())
+        spec = synthetic(tmp, np.random.default_rng(1))
+        CFG.update({"f1_hz": {b: v[0] for b, v in spec.items()}, "f2_ratio": {b: v[1] for b, v in spec.items()},
+                    "decay_max_s": 6.0, "version": "demo"})
+        T, bases = judge(impacts_table(load_folder(tmp)))
+        out, labels = to_common(T, bases)
+        out["ai1_validation"] = "합성 시연 (검증 아님)"
+        out["dataset"] = "demo_" + out["dataset"]
+        labels["dataset"] = "demo_" + labels["dataset"]
+        D = ROOT / "results" / "hw" / "b2_demo"
+        D.mkdir(parents=True, exist_ok=True)
+        out.to_csv(D / "ai1_results.csv", index=False, encoding="utf-8-sig")
+        labels.to_csv(D / "experiment_labels.csv", index=False, encoding="utf-8-sig")
+        pd.DataFrame(bases).to_csv(D / "baselines.csv", index=False, encoding="utf-8-sig")
+        (D / "README.md").write_text("\n".join([
+            "# B2 HW 적용 합성 시연 (검증 아님)", "",
+            "`python src/ai1_hw_b2.py --demo` 로 만든 합성 데이터 결과. 실제 HW 계측이 아니다.", "",
+            "- 합성 조건: BOX f1 35Hz·f2/f1 4.0, TRUSS f1 48Hz·f2/f1 2.5, fs 400Hz, 날짜 간 ±0.2%, 손상 1단계 −1.5%, 2단계 −4%",
+            "- 날짜: 기준 2026-12-04·05 (각 10회), 다른 날 정상 12-06 (20회), 손상 12-07 (단계별 10회). 교량마다 충격 80회",
+            "- `dataset` = demo_hw_box / demo_hw_truss, `ai1_validation` = 합성 시연 (검증 아님)",
+            "- 정답 표 `experiment_labels.csv`: bridge, date, damage_level, damage_state(normal/damage), reassembled, temperature_c", ""]),
+            encoding="utf-8")
+        print(out.groupby(["dataset", "ai1_role", "ai1_status"]).size().to_string())
         sys.exit()
     if "--pretest" in sys.argv:
         folder = sys.argv[sys.argv.index("--pretest") + 1]
