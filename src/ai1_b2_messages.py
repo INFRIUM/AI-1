@@ -13,7 +13,7 @@ AI① → AI② 실시간 메시지 (#27 AI② 답변 7555347539 3-1·3-2, AI①
   python src/ai1_b2_messages.py --test                                   → 로컬 가짜 AI② 서버로 점검
   python src/ai1_b2_messages.py --from-csv <ai1_results.csv> [--fake-start 2026-12-10T05:00:00Z]
         → 결과 CSV 의 판정을 impact_at 순서로 B2_RESULT 로 보냄 (impact_at·impact_event_id 가 없으면 --fake-start 로 임시 생성)
-  python src/ai1_b2_messages.py --status --bridge BOX [--state OK] [--count 6]   → AI1_STATUS 10초마다
+  python src/ai1_b2_messages.py --status --bridge BOX --bridge-id BRIDGE_DEV [--state OK] [--count 6]   → AI1_STATUS 10초마다
   python src/ai1_b2_messages.py --flush                                  → outbox 에 쌓인 메시지 전송
 """
 import json
@@ -81,11 +81,11 @@ def b2_result(row, judged_at=None):
     }
 
 
-def ai1_status(bridge, state="OK", version="1.0", last=None, status_at=None):
+def ai1_status(bridge, state="OK", version="1.0", last=None, status_at=None, bridge_id=""):
     assert state in STATES, state
     st = status_at or now_utc()
     return {"message_type": "AI1_STATUS", "message_id": f"ai1-status-{bridge}-{st.replace(':', '').replace('-', '')}",
-            "bridge": bridge, "status_at": st, "ai1_state": state, "ai1_model_version": version,
+            "bridge": bridge, "bridge_id": bridge_id or (last or {}).get("bridge_id", ""), "status_at": st, "ai1_state": state, "ai1_model_version": version,
             "last_impact_event_id": (last or {}).get("impact_event_id", ""), "last_impact_at": (last or {}).get("impact_at", "")}
 
 
@@ -196,7 +196,8 @@ def _self_test():
     r1 = deliver(msgs[:5], url, "test-token")                 # 첫 요청 503 → 재전송 후 성공
     r2 = deliver(msgs[:2], url, "test-token")                 # 같은 impact_event_id 다시 → 200 (성공으로 셈)
     r3 = deliver([{"message_type": "WRONG"}], url, "test-token")   # 형식 오류 → 422, 재전송 안 함
-    st = ai1_status("BOX", "OK", "demo", last=msgs[-1], status_at="2026-12-10T06:00:00.000Z")
+    st = ai1_status("BOX", "OK", "demo", last=msgs[-1], status_at="2026-12-10T06:00:00.000Z", bridge_id="BRIDGE_DEV")
+    assert st["bridge_id"] == "BRIDGE_DEV"
     r4 = deliver([st], url, "test-token")
     srv.shutdown()
     print("결과:", r1, r2, r3, r4, "| 서버 요청 수", calls["n"], "| 인증", calls["auth"])
@@ -221,9 +222,10 @@ if __name__ == "__main__":
     elif "--status" in a:
         bridge = a[a.index("--bridge") + 1]
         state = a[a.index("--state") + 1] if "--state" in a else "OK"
+        bid = a[a.index("--bridge-id") + 1] if "--bridge-id" in a else ""
         n = int(a[a.index("--count") + 1]) if "--count" in a else 6
         for k in range(n):
-            print(deliver([ai1_status(bridge, state)]))
+            print(deliver([ai1_status(bridge, state, bridge_id=bid)]))
             if k + 1 < n:
                 time.sleep(10)
     elif "--flush" in a:
