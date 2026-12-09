@@ -81,12 +81,13 @@ def b2_result(row, judged_at=None):
     }
 
 
-def ai1_status(bridge, state="OK", version="1.0", last=None, status_at=None, bridge_id=""):
+def ai1_status(bridge, state="OK", version="1.0", last=None, status_at=None, bridge_id="", demo=False):
     assert state in STATES, state
     st = status_at or now_utc()
     return {"message_type": "AI1_STATUS", "message_id": f"ai1-status-{bridge}-{st.replace(':', '').replace('-', '')}",
             "bridge": bridge, "bridge_id": bridge_id or (last or {}).get("bridge_id", ""), "status_at": st, "ai1_state": state, "ai1_model_version": version,
-            "last_impact_event_id": (last or {}).get("impact_event_id", ""), "last_impact_at": (last or {}).get("impact_at", "")}
+            "last_impact_event_id": (last or {}).get("impact_event_id", ""), "last_impact_at": (last or {}).get("impact_at", ""),
+            "demo": bool(demo)}                                    # AI② 수신 서버 필수 필드 (2026-12-10 확인)
 
 
 def post(msg, url=None, token=None):
