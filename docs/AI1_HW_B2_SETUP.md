@@ -8,7 +8,7 @@
 | 항목 | 내용 |
 |---|---|
 | 교량 | BOX, TRUSS (각 600mm). 교량마다 따로 기준·판정 |
-| 센서 | S1 = 150mm (L/4), S2 = 300mm (L/2), LIS2DW12 3축. T1 = DS18B20 온도 |
+| 센서 | S1 = 150mm (L/4), S2 = 300mm (L/2), **MPU-6050** 3축 가속도 (자이로 포함, B2는 가속도만 사용. 2026-12-09 HW 확인, 이전 LIS2DW12에서 변경). T1 = DS18B20 온도 |
 | 가진 | 225mm (3L/8) 같은 위치·같은 세기 충격, 충격 후 30초 이상 기록 |
 | 판정 단위 | 충격 1회 |
 | 입력 | 폴더 = `manifest.csv` + 측정 CSV. manifest 열: `file, bridge, date, damage_level, reassembled, temperature_c, impact_times_s(선택), pretest` |
