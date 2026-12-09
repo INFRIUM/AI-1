@@ -134,7 +134,7 @@ def start_ingest(once, watch):
     domain = os.environ.get("AI1_NGROK_DOMAIN", "").strip()
     tunnel = None
     if domain:
-        exe = shutil.which("ngrok")
+        exe = os.environ.get("AI1_NGROK_EXE", "").strip() or shutil.which("ngrok")     # PATH 에 없으면 .env.ai1 의 AI1_NGROK_EXE
         if not exe:
             print("ngrok 을 찾을 수 없음: 설치 후 다시 실행 (수신 서버는 이 PC 안에서만 열림)", flush=True)
         else:
