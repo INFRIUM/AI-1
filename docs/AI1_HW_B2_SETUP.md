@@ -70,3 +70,13 @@
 1. (지금) 이 초안과 코드 커밋.
 2. HW 사전 데이터 → `python src/ai1_hw_b2.py --pretest <폴더>` → 2절 값 채움 → `fixed = True` 커밋 → HW에 "설정 고정, 본 측정 시작" 알림.
 3. 본 측정 → `--run` 1회 → `results/hw/b2/` → AI②에 전달.
+
+## 9. 입력 형식 v2와 AI② 실시간 전송 (2026-12-10, #27 합의 반영)
+- **입력 v2** (`HW_데이터형식_안내` v2): 충격 1회 = 파형 CSV 1개(`relative_time_s`, `S1_x…S2_z`, 단위 g) + manifest 1행(`impact_event_id`, `impact_at` UTC ms, `bridge`, `fs_hz`, `accel_unit`, `accel_range_g`, `dlpf_cfg`, `damage_level`, `reassembled`, `temperature_c`, `pretest` 등).
+  - 시각이 고르지 않으면 실제 샘플링(시간 간격 중앙값)으로 격자를 다시 맞춘다. 연속 누락 3샘플 이하는 선형 보간, 더 길면 NaN → `MISSING` 보류.
+  - 충격 위치는 `relative_time_s = 0` 근처(−0.05 ~ +0.1초) 최대값으로 맞춰 자유 진동 구간을 잡는다. **출력 `impact_at`은 HW 값을 그대로 쓴다.**
+  - 출력과 정답 표에 `impact_event_id`, `impact_at` 열을 넣는다.
+  - 점검: `python src/ai1_hw_b2.py --test-v2` (약 195Hz ± 흔들림, 1% 단일 누락, 긴 누락 1건, 단위 g) — 2026-12-10 통과: 정상 0/20, 손상 9/9, 긴 누락 1건 `MISSING`.
+- **AI② 실시간 전송** (`src/ai1_b2_messages.py`): `B2_RESULT`(판정 직후, 정상·이상·보류 모두), `AI1_STATUS`(10초, `ai1_state` = OK / BASELINE_COLLECTING / ERROR). JSON HTTP POST, 주소·토큰은 환경변수 `AI2_B2_URL`, `AI2_B2_TOKEN`. 주소가 없으면 `results/hw/b2_messages/outbox.jsonl`에 쌓는다. 재전송 1·2·4…초(최대 60초), 4xx는 재전송 안 함.
+  - 점검: `python src/ai1_b2_messages.py --test` (로컬 가짜 서버: 503 재전송, 중복 200, 422, 인증 헤더, 합성 120건 시간순) — 통과.
+- 남은 일: 운영용 파일 수신 주소(`POST /api/v1/b2/impacts`), 사전 데이터로 설정 고정.

@@ -7,6 +7,7 @@ HW 사전 정상 충격 데이터로 다시 정한다 (적용 방식 ② 기준 
 
 실행:
   python src/ai1_hw_b2.py --test                 → 합성 데이터 점검만
+  python src/ai1_hw_b2.py --test-v2              → 형식 v2 (relative_time_s, impact_event_id, impact_at, g, 195Hz 흔들림·누락) 점검
   python src/ai1_hw_b2.py --demo                 → 합성 시연 결과를 results/hw/b2_demo/ 에 저장 (검증 아님)
   python src/ai1_hw_b2.py --pretest <폴더>        → 사전 정상 충격 데이터 분석, 설정값 제안 (판정 안 함)
   python src/ai1_hw_b2.py --run <폴더>            → 본 측정 1회 판정 → results/hw/b2/ (설정 고정 뒤에만)
@@ -31,6 +32,8 @@ CFG = {
     "version": "1.0",
     # 파일 형식 (HW 데이터 형식에 맞춤)
     "time_col": "t_s",              # 시간 열 (초). 없으면 fs 로 만든다
+    "rel_time_col": "relative_time_s",  # 형식 v2: 충격 시각 기준 상대 시간 (초, 충격 전은 음수). 있으면 이 열을 쓴다
+    "max_interp_gap": 3,            # 연속 누락이 이 샘플 수 이하면 선형 보간, 넘으면 NaN (→ MISSING 보류)
     "time_unit_s": 1.0,             # 시간 열 단위 → 초 (µs 면 1e-6)
     "axis": "z",                    # 수직축 (설치 방향 확인 후)
     "cols": {"S1": "S1_{a}", "S2": "S2_{a}"},
@@ -82,7 +85,7 @@ def load_folder(folder):
     if miss:
         raise SystemExit(f"manifest.csv 열 없음: {sorted(miss)}")
     for c, v in (("reassembled", 0), ("temperature_c", np.nan), ("impact_times_s", ""), ("pretest", 0),
-                 ("accel_unit", "m/s2"), ("fs_hz", np.nan)):
+                 ("accel_unit", "m/s2"), ("fs_hz", np.nan), ("impact_event_id", ""), ("impact_at", ""), ("start_time", "")):
         if c not in man:
             man[c] = v
     recs = []
@@ -95,16 +98,44 @@ def load_folder(folder):
         elif unit not in ("m/s2", "m/s^2", "nan"):
             raise SystemExit(f"{m.file}: accel_unit '{m.accel_unit}' (m/s2 또는 g)")
         fs_man = float(m.fs_hz) if pd.notna(m.fs_hz) else None
-        if CFG["time_col"] in d:
-            t = d[CFG["time_col"]].to_numpy(float) * CFG["time_unit_s"]
+        imp = [float(v) for v in str(m.impact_times_s).split(";") if v.strip() not in ("", "nan")]
+        tcol = CFG["rel_time_col"] if CFG["rel_time_col"] in d else (CFG["time_col"] if CFG["time_col"] in d else None)
+        n_gap = 0
+        if tcol:
+            t = d[tcol].to_numpy(float) * (1.0 if tcol == CFG["rel_time_col"] else CFG["time_unit_s"])
             fs = CFG["fs_hz"] or 1 / np.median(np.diff(t))     # 실제 샘플링은 시간 열에서 (manifest fs_hz 는 설정값, 보고만)
+            x, n_gap = resample(t, x, fs)
+            if tcol == CFG["rel_time_col"]:
+                imp = [-t[0]]                                  # 상대 시간 0 = 충격 (파일 시작 기준 초로 바꿈)
         else:
             fs = CFG["fs_hz"] or fs_man
             if fs is None:
                 raise SystemExit(f"{m.file}: 시간 열도 fs_hz 도 없음")
-        imp = [float(v) for v in str(m.impact_times_s).split(";") if v.strip() not in ("", "nan")]
-        recs.append({**m.to_dict(), "x": x, "fs": float(fs), "impacts_given": imp})
+        t0_abs = None                                          # 파일 첫 샘플의 절대 시각 (UTC)
+        if tcol == CFG["rel_time_col"] and str(m.impact_at) not in ("", "nan"):
+            t0_abs = pd.Timestamp(m.impact_at).tz_convert("UTC") + pd.Timedelta(seconds=float(t[0]))
+        elif str(m.start_time) not in ("", "nan"):
+            st = pd.Timestamp(m.start_time)
+            t0_abs = (st.tz_localize("UTC") if st.tzinfo is None else st.tz_convert("UTC"))
+        if str(m.date) in ("", "nan") and t0_abs is not None:
+            m["date"] = t0_abs.strftime("%Y-%m-%d")
+        recs.append({**m.to_dict(), "x": x, "fs": float(fs), "impacts_given": imp, "t0_abs": t0_abs, "n_gap": n_gap})
     return recs
+
+
+def resample(t, x, fs):
+    """고르지 않은 시각 t 의 샘플을 간격 1/fs 격자로 맞춘다. 연속 누락이 max_interp_gap 이하면 선형 보간, 넘으면 NaN.
+    반환: (격자 값, 긴 누락 개수)"""
+    order = np.argsort(t)
+    t, x = t[order], x[order]
+    keep = np.r_[True, np.diff(t) > 0]                       # 같은 시각 중복 제거
+    t, x = t[keep], x[keep]
+    grid = t[0] + np.arange(int(np.floor((t[-1] - t[0]) * fs)) + 1) / fs
+    out = np.stack([np.interp(grid, t, x[:, c]) for c in range(x.shape[1])], axis=1)
+    gaps = np.flatnonzero(np.diff(t) * fs - 1 > CFG["max_interp_gap"] + 0.5)
+    for g in gaps:                                           # 긴 누락 구간은 NaN
+        out[(grid > t[g]) & (grid < t[g + 1])] = np.nan
+    return out, len(gaps)
 
 
 # ============================================================ 충격·자유 진동
@@ -131,8 +162,15 @@ def detect_impacts(x, fs):
 def segments(rec, f1):
     """충격마다 자유 진동 구간 (시작, 끝, 다음 충격이 구간 안에 있는지)"""
     x, fs = rec["x"], rec["fs"]
-    pk = (np.round(np.array(rec["impacts_given"]) * fs).astype(int) if rec["impacts_given"]
-          else detect_impacts(x, fs))
+    if rec["impacts_given"]:                                  # 주어진 충격 시각 근처(−0.05 ~ +0.1초) 최대값으로 맞춤
+        s = np.abs(signal.detrend(np.nan_to_num(x), axis=0)).sum(1)
+        pk = []
+        for g in np.round(np.array(rec["impacts_given"]) * fs).astype(int):
+            a, b = max(0, g - int(0.05 * fs)), min(len(s), g + int(0.1 * fs) + 1)
+            pk.append(a + int(np.argmax(s[a:b])))
+        pk = np.array(pk, int)
+    else:
+        pk = detect_impacts(x, fs)
     out = []
     for i, p in enumerate(pk):
         s0 = p + int(round(CFG["decay_start_cycles"] / f1 * fs))
@@ -196,7 +234,13 @@ def impacts_table(recs):
             if CFG["hold_saturation_ms2"] and np.nanmax(np.abs(rec["x"][p:s1])) >= CFG["hold_saturation_ms2"]:
                 reasons.append("센서 포화")
                 codes.append("SATURATION")
+            ev = str(rec.get("impact_event_id", "")) if str(rec.get("impact_event_id", "")) not in ("", "nan") else ""
+            at = (rec["t0_abs"] + pd.Timedelta(seconds=p / rec["fs"])) if rec.get("t0_abs") is not None else None
             rows.append({"rec": k, "file": rec["file"], "bridge": rec["bridge"], "date": str(rec["date"]),
+                         "impact_event_id": ev if j == 0 or not ev else f"{ev}-{j}",
+                         # HW 가 준 impact_at 은 바꾸지 않고 그대로 (팀 합의 #27). 없을 때만 파일 시작 시각 + 충격 위치로 계산
+                         "impact_at": (str(rec["impact_at"]) if j == 0 and str(rec.get("impact_at", "")) not in ("", "nan")
+                                       else at.strftime("%Y-%m-%dT%H:%M:%S.") + f"{at.microsecond // 1000:03d}Z" if at is not None else ""),
                          "damage_level": int(rec["damage_level"]), "reassembled": int(rec["reassembled"]),
                          "temperature_c": rec["temperature_c"], "pretest": int(rec["pretest"]), "impact": j,
                          "impact_s": p / rec["fs"], "decay_s": length_s, **ft,
@@ -246,14 +290,14 @@ def to_common(T, bases):
         "ai1_model_version": CFG["version"], "ai1_apply_mode": "②기준보정", "ai1_baseline_id": T.bridge.map(bid).fillna(""),
         "anomaly_score": T.score_pct, "ai1_threshold": T.threshold_pct, "hold": T.hold, "hold_reason": T.hold_reason, "hold_code": T.hold_code,
         "top_sensor": np.where(T.d_f1_pct.abs() >= T.d_f2_pct.abs(), "f1 (S1+S2)", "f2 (S1)"), "ai1_role": T.role,
-        "ai1_validation": "HW 판정", "ind_f1_hz": T.f1, "ind_f2_hz": T.f2, "ind_d_f1_pct": T.d_f1_pct,
+        "ai1_validation": "HW 판정", "impact_event_id": T.impact_event_id, "impact_at": T.impact_at, "ind_f1_hz": T.f1, "ind_f2_hz": T.f2, "ind_d_f1_pct": T.d_f1_pct,
         "ind_d_f2_pct": T.d_f2_pct, "ind_decay_s": T.decay_s, "ind_peak_ratio1": T.ratio1})
     out["score_ratio"] = out.anomaly_score / out.ai1_threshold
     out["ai1_status"] = np.where(out.hold, "판정 보류", "판정 유효")
     out["ai1_anomaly"] = np.where(out.hold, None, out.score_ratio > 1)
     labels = T[["bridge", "date", "damage_level", "reassembled", "temperature_c"]].assign(
         dataset="hw_" + T.bridge.str.lower(), experiment_id=out.experiment_id,
-        window_start_us=out.window_start_us, source_record=T.file,
+        window_start_us=out.window_start_us, source_record=T.file, impact_event_id=T.impact_event_id, impact_at=T.impact_at,
         damage_state=np.where(T.damage_level == 0, "normal", "damage")).drop_duplicates()
     return out, labels
 
@@ -309,7 +353,58 @@ def synthetic(folder, rng):
     return spec
 
 
+def synthetic_v2(folder, rng):
+    """형식 v2 (HW 회신 7555403338 반영): 충격 1회 = CSV 1개, relative_time_s(−0.5 ~ 30초), 단위 g,
+    실제 샘플링 약 195Hz ± 흔들림. BOX f1 30Hz, f2/f1 2.8 (DLPF 94Hz 안). 손상 −4%.
+    마지막 손상 파일에는 긴 누락(0.5초)을 넣어 MISSING 보류를 확인한다"""
+    folder.mkdir(parents=True, exist_ok=True)
+    f1, ratio, rows = 30.0, 2.8, []
+    plan = [("2026-12-11", 0, 10), ("2026-12-12", 0, 10), ("2026-12-13", 0, 20), ("2026-12-14", 2, 10)]
+    for di, (day, lvl, n) in enumerate(plan):
+        shift = {0: 1 + 0.002 * (di - 1), 2: 0.96}[lvl]
+        for k in range(n):
+            dt = 1 / 195.0 + rng.normal(0, 0.0002, size=int(30.5 * 195))
+            tr = -0.5 + np.r_[0, np.cumsum(dt[1:])]
+            drop = rng.random(len(tr)) < 0.01                       # 1% 무작위 단일 누락 (보간 대상)
+            if lvl and k == n - 1:
+                drop |= (tr > 10) & (tr < 10.5)                     # 긴 누락 → MISSING
+            tr = tr[~drop]
+            tt = np.clip(tr, 0, None)
+            x = 0.0003 * rng.normal(size=(len(tr), 2)) + np.array([1.0, 1.0])   # g, 중력 포함
+            for fm, amp, shape in ((f1 * shift, 0.3, (0.7, 1.0)), (f1 * ratio * shift, 0.12, (1.0, 0.05))):
+                x += np.outer(amp * np.exp(-2 * np.pi * fm * 0.003 * tt) * np.sin(2 * np.pi * fm * tt) * (tr >= 0), shape)
+            ev = f"syn-{day}-{lvl}-{k:02d}"
+            at = pd.Timestamp(f"{day}T05:00:00Z") + pd.Timedelta(seconds=40 * k + 0.123)
+            name = f"BOX_{ev}.csv"
+            pd.DataFrame({"relative_time_s": tr.round(6), "S1_z": x[:, 0], "S2_z": x[:, 1]}).to_csv(folder / name, index=False)
+            rows.append({"file": name, "bridge": "BOX", "date": "", "impact_event_id": ev,
+                         "impact_at": at.strftime("%Y-%m-%dT%H:%M:%S.") + f"{at.microsecond // 1000:03d}Z",
+                         "damage_level": lvl, "reassembled": 0, "temperature_c": 20.0, "accel_unit": "g",
+                         "fs_hz": 200, "pretest": 0})
+    pd.DataFrame(rows).to_csv(folder / "manifest.csv", index=False)
+    return {"BOX": (f1, ratio)}
+
+
 if __name__ == "__main__":
+    if "--test-v2" in sys.argv:
+        import tempfile
+        tmp = Path(tempfile.mkdtemp())
+        spec = synthetic_v2(tmp, np.random.default_rng(2))
+        CFG.update({"f1_hz": {"BOX": 30.0, "TRUSS": None}, "f2_ratio": {"BOX": 2.8, "TRUSS": None}})
+        recs = load_folder(tmp)
+        T, bases = judge(impacts_table(recs))
+        out, labels = to_common(T, bases)
+        print("fs 추정:", round(np.median([r["fs"] for r in recs]), 2), "Hz / 긴 누락 파일:", sum(r["n_gap"] > 0 for r in recs))
+        print(out.groupby(["ai1_role", "ai1_status"]).agg(n=("hold", "size"), anomaly=("ai1_anomaly", lambda v: v.dropna().astype(bool).mean())).to_string())
+        print(out[["impact_event_id", "impact_at", "score_ratio", "hold_code"]].tail(3).to_string())
+        assert len(out) == 50 and out.impact_event_id.is_unique, "충격 수 또는 이벤트 ID"
+        assert (out.impact_at.str.len() == 24).all() and out.impact_at.iloc[0] == "2026-12-11T05:00:00.123Z", out.impact_at.iloc[0]
+        held = out[out.hold]
+        assert len(held) == 1 and held.hold_code.iloc[0] == "MISSING", held[["impact_event_id", "hold_code"]]
+        v = out[~out.hold]
+        assert (v[v.ai1_role == "test_normal"].ai1_anomaly == False).all() and (v[v.ai1_role == "damage"].ai1_anomaly == True).all()
+        print("형식 v2 합성 점검 통과")
+        sys.exit()
     if "--test" in sys.argv:
         import tempfile
         tmp = Path(tempfile.mkdtemp())
