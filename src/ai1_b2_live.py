@@ -9,6 +9,8 @@ AI① 실시간 실행기 (B2 HW 연동, #27 AI② 공지 7556465513 "오늘 실
 (hold_code INSUFFICIENT_DAYS, score_ratio null, ai1_state BASELINE_COLLECTING). 이때도 f1·자유 진동 길이는 계산해
 ind_* 로 함께 보낸다 (연동 확인, 사전 계측 확인용). 포화·결측·재타격도 hold_code 에 더한다.
 
+가장 간단한 실행: 프로젝트 폴더에서  .\run_ai1.cmd   (설정은 .env.ai1: AI2_B2_URL, AI2_B2_TOKEN, AI1_BRIDGES)
+
 실행 (PowerShell, 프로젝트 폴더):
   $env:AI2_B2_URL = "<AI② 수신 주소>"; $env:AI2_B2_TOKEN = "<토큰>"
   .\\IOTISO\\Scripts\\python.exe src\\ai1_b2_live.py --watch data\\hw_inbox --bridge BOX:BRIDGE_DEV
@@ -17,6 +19,7 @@ ind_* 로 함께 보낸다 (연동 확인, 사전 계측 확인용). 포화·결
   주소가 비어 있으면 보내지 않고 results/hw/b2_messages/outbox.jsonl 에 쌓는다
 """
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -93,8 +96,13 @@ def main(argv):
         if a == "--bridge":
             b, _, bid = argv[i + 1].partition(":")
             bridges[b.upper()] = bid
+    if not bridges:                                      # 없으면 .env.ai1 의 AI1_BRIDGES (예: TRUSS:BRIDGE_DEV)
+        for item in os.environ.get("AI1_BRIDGES", "").split(","):
+            if item.strip():
+                b, _, bid = item.strip().partition(":")
+                bridges[b.upper()] = bid
     if not bridges:
-        raise SystemExit("--bridge BOX:<bridge_id> 를 하나 이상 주세요")
+        raise SystemExit("--bridge TRUSS:<bridge_id> 를 주거나 .env.ai1 에 AI1_BRIDGES 를 적어 주세요")
     once, resend = "--once" in argv, "--resend" in argv
     watch.mkdir(parents=True, exist_ok=True)
     done = set(json.loads(STATE.read_text(encoding="utf-8"))) if STATE.exists() else set()

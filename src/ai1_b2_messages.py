@@ -30,6 +30,17 @@ import pandas as pd
 
 from config import ROOT
 
+def load_env(path=ROOT / ".env.ai1"):
+    """프로젝트 폴더의 .env.ai1 (KEY=VALUE, git 제외) 을 읽어 환경변수가 비어 있으면 채운다. 토큰은 저장소에 올리지 않는다"""
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"'))
+
+
+load_env()
 URL = os.environ.get("AI2_B2_URL", "")
 TOKEN = os.environ.get("AI2_B2_TOKEN", "")
 OUTBOX = ROOT / "results" / "hw" / "b2_messages" / "outbox.jsonl"
