@@ -69,4 +69,4 @@ v1과 달라진 점:
 
 ## 6. 전달 방법
 - **첫 충격 시험:** 폴더째 AI①에게 직접 전달해 주세요(파일). 입력 규격과 결과를 먼저 확인합니다.
-- **운영 중 자동 전달:** AI① 수신 주소(`POST /api/v1/b2/impacts`, `meta` JSON + `waveform` CSV)를 만든 뒤 따로 알려 드리겠습니다.
+- **운영 중 자동 전달 (Pi4 → AI①):** `POST <AI① 주소>/api/v1/b2/impacts`, 헤더 `Authorization: Bearer <AI① 토큰>`, `multipart/form-data`(`meta` = manifest 한 행의 JSON, `waveform` = 파형 CSV). 응답 201 받음 / 200 이미 받음(중복) / 401 토큰 / 422 형식 오류(재전송 안 함) / 503·연결 실패(같은 `impact_event_id`로 1·2·4…초 재전송, 최대 60초). 주소·토큰은 메신저로 전달. 상태 확인 `GET <AI① 주소>/api/health`. ngrok 무료 주소를 쓰면 요청 헤더에 `ngrok-skip-browser-warning: 1`을 함께 넣어 주세요.

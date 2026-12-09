@@ -108,9 +108,47 @@ def main(argv):
     done = set(json.loads(STATE.read_text(encoding="utf-8"))) if STATE.exists() else set()
     last = {b: {} for b in bridges}
     print(f"AI① 실행기 시작 | 감시 폴더 {watch} | 교량 {bridges} | 전송 {'→ ' + URL if URL else '주소 없음 → outbox 파일'}", flush=True)
+    srv, tunnel = start_ingest(once, watch)
     next_status = 0.0
+    try:
+        _loop(watch, bridges, done, last, once, resend, next_status)
+    finally:
+        if srv:
+            srv.shutdown()
+        if tunnel:
+            tunnel.terminate()
+
+
+def start_ingest(once, watch):
+    """.env.ai1 에 AI1_INGEST_TOKEN 이 있으면 HW 수신 서버를 켜고, AI1_NGROK_DOMAIN 이 있으면 ngrok 외부 주소도 연다"""
+    if once or not os.environ.get("AI1_INGEST_TOKEN"):
+        return None, None
+    import shutil
+    import subprocess
+
+    import ai1_ingest
+    port = int(os.environ.get("AI1_INGEST_PORT", "8010"))
+    ai1_ingest.INBOX = Path(watch)                         # 받은 충격을 실행기 감시 폴더에 저장
+    srv = ai1_ingest.start(port=port, log=lambda m: print(f"[{now_utc()}] {m}", flush=True))
+    print(f"HW 수신 서버 켜짐 | http://<이 PC>:{port}/api/v1/b2/impacts", flush=True)
+    domain = os.environ.get("AI1_NGROK_DOMAIN", "").strip()
+    tunnel = None
+    if domain:
+        exe = shutil.which("ngrok")
+        if not exe:
+            print("ngrok 을 찾을 수 없음: 설치 후 다시 실행 (수신 서버는 이 PC 안에서만 열림)", flush=True)
+        else:
+            tunnel = subprocess.Popen([exe, "http", f"--url={domain}", str(port), "--log=stdout", "--log-level=warn"],
+                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            print(f"ngrok 외부 주소 | https://{domain}/api/v1/b2/impacts  (HW 에 이 주소 전달)", flush=True)
+    return srv, tunnel
+
+
+def _loop(watch, bridges, done, last, once, resend, next_status):
     while True:
         for man in sorted(watch.rglob("manifest.csv")):
+            if any(part.startswith(".tmp_") for part in man.parts):     # 수신 서버가 쓰는 중인 폴더
+                continue
             try:
                 msgs, ids = process_folder(man.parent, done, resend)
             except SystemExit as e:
