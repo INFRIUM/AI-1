@@ -80,11 +80,11 @@ OUT = ROOT / "results" / "hw" / "b2"
 def load_folder(folder):
     folder = Path(folder)
     man = pd.read_csv(folder / "manifest.csv")
-    need = {"file", "bridge", "date", "damage_level"}
+    need = {"file", "bridge", "damage_level"}                 # date 는 없으면 impact_at(또는 start_time)에서 구한다
     miss = need - set(man.columns)
     if miss:
         raise SystemExit(f"manifest.csv 열 없음: {sorted(miss)}")
-    for c, v in (("reassembled", 0), ("temperature_c", np.nan), ("impact_times_s", ""), ("pretest", 0),
+    for c, v in (("date", ""), ("reassembled", 0), ("temperature_c", np.nan), ("impact_times_s", ""), ("pretest", 0),
                  ("accel_unit", "m/s2"), ("fs_hz", np.nan), ("impact_event_id", ""), ("impact_at", ""), ("start_time", ""), ("bridge_id", "")):
         if c not in man:
             man[c] = v
