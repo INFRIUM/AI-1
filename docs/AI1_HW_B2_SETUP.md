@@ -49,7 +49,9 @@
 | 포화 | 구간 최대 ≥ 센서 포화 값 (2절에서 채움) |
 
 ## 5. 출력 (AI② 공통 형식)
-- `results/hw/b2/ai1_results.csv`: `dataset` = `hw_box`/`hw_truss`, `experiment_id` = 측정 파일 이름, `window_start_us` = 충격 시각, `ai1_model` = `B2_HW_FREEDECAY_FREQ`, `ai1_apply_mode` = ②기준보정, `ai1_role` = train / test_normal / damage, `hold`, `hold_reason`, `ind_f1_hz`, `ind_f2_hz`, `ind_d_f1_pct`, `ind_d_f2_pct`, `ind_decay_s`, `ind_peak_ratio1`.
+- 버전 `ai1_model_version`: 설정을 고정하는 커밋에서 `1.0`. 사전 데이터로 설정을 다시 고정하면 `1.1`, `1.2`… 합성 시연은 `demo`.
+- 판정 보류 코드 `hold_code` (플랫폼 표시용 고정 목록, 코드 `HOLD_CODES`): `SHORT_DECAY` 자유 진동이 f1 30주기보다 짧음 / `RETAP` 자유 진동 구간 안에 다음 충격 / `BAND_EDGE` 봉우리가 탐색 대역 끝 / `WEAK_PEAK` 봉우리 약함 / `MISSING` 결측 1% 초과 / `SATURATION` 센서 포화 / `INSUFFICIENT_DAYS` 정상 날짜 3일 미만.
+- `results/hw/b2/ai1_results.csv`: `dataset` = `hw_box`/`hw_truss`, `experiment_id` = 측정 파일 이름, `window_start_us` = 충격 시각, `ai1_model` = `B2_HW_FREEDECAY_FREQ`, `ai1_apply_mode` = ②기준보정, `ai1_role` = train / test_normal / damage, `hold`, `hold_reason`(설명 문장), `hold_code`(고정 코드, `;`로 이음), `ind_f1_hz`, `ind_f2_hz`, `ind_d_f1_pct`, `ind_d_f2_pct`, `ind_decay_s`, `ind_peak_ratio1`.
 - `experiment_labels.csv`: `bridge`, `date`, `damage_level`, `damage_state`(normal/damage), `reassembled`, `temperature_c` (AI② v3 요청).
 - manifest `accel_unit`이 g이면 m/s²로 바꾼다. 실제 샘플링은 시간 열에서 계산하고, manifest `fs_hz`(설정값)는 시간 열이 없을 때만 쓴다.
 - 합성 시연: `--demo` → `results/hw/b2_demo/` (검증 아님, AI② 등급 시연용).
@@ -60,8 +62,8 @@
 - 공개 데이터 B2에서 반 절단처럼 강성 변화가 작은 손상은 잡지 못했다. 작은 손상 단계는 못 잡을 수 있다고 미리 적는다.
 
 ## 7. 합성 점검 (`--test`, 2026-12-03 통과)
-- BOX f1 35Hz·f2/f1 4.0, TRUSS f1 48Hz·f2/f1 2.5, fs 400Hz, 날짜 간 ±0.2%, 손상 1단계 −1.5%, 2단계 −4%, 교량마다 충격 80회.
-- 결과: 충격 80회 모두 감지, 판정 보류 0, 시험 정상 오경보 0%, 손상 1·2단계 탐지 100%.
+- BOX f1 35Hz·f2/f1 4.0, TRUSS f1 48Hz·f2/f1 2.5, fs 400Hz, 날짜 간 ±0.2%, 손상 1단계 −1.5%, 2단계 −4%. 교량마다 충격 60회 (기준 2일 × 10, 다른 날 정상 20, 손상 1·2단계 각 10).
+- 결과: 충격 60회 모두 감지, 판정 보류 0, 시험 정상 오경보 0%, 손상 1·2단계 탐지 100%.
 - 코드 점검 중 고친 점: 처음 충격 감지가 봉우리 기준이라 두 모드가 겹친 충격의 뒤 봉우리를 울림으로 잘못 버렸다 (손상 2단계 충격 일부 누락). 문턱을 처음 넘는 시점을 기준으로 바꾸고, 점검에 충격 수 확인을 넣었다.
 
 ## 8. 순서

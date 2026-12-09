@@ -61,6 +61,15 @@ CFG = {
     "hold_retap": True,             # 자유 진동 구간 안에 다음 충격이 있으면 보류
 }
 SENSORS = ("S1", "S2")
+HOLD_CODES = {  # hold_code → 뜻 (플랫폼 표시용 고정 목록, #27)
+    "SHORT_DECAY": "자유 진동이 f1 30주기보다 짧음",
+    "RETAP": "자유 진동 구간 안에 다음 충격",
+    "BAND_EDGE": "봉우리가 탐색 대역 끝",
+    "WEAK_PEAK": "봉우리 약함 (대역 최대 ÷ 중앙값 < 3)",
+    "MISSING": "구간 결측 1% 초과",
+    "SATURATION": "센서 포화",
+    "INSUFFICIENT_DAYS": "정상 날짜 3일 미만 (기준 2일 + 시험 1일)",
+}
 OUT = ROOT / "results" / "hw" / "b2"
 
 
@@ -168,24 +177,30 @@ def impacts_table(recs):
             length_s = len(seg) / rec["fs"]
             ft = features(seg, rec["fs"], f1_ref, f2r) if len(seg) > 16 else {"f1": np.nan, "ratio1": 0, "edge1": True,
                                                                                "f2": np.nan, "ratio2": np.nan, "edge2": False}
-            reasons = []
+            reasons, codes = [], []
             if length_s * f1_ref < CFG["hold_min_cycles"]:
                 reasons.append(f"자유 진동 {length_s:.2f}초 < f1 {CFG['hold_min_cycles']:.0f}주기")
+                codes.append("SHORT_DECAY")
             if CFG["hold_retap"] and retap:
                 reasons.append("자유 진동 구간 안에 다음 충격")
+                codes.append("RETAP")
             if ft["edge1"] or ft["edge2"]:
                 reasons.append("봉우리가 탐색 대역 끝")
+                codes.append("BAND_EDGE")
             if ft["ratio1"] < CFG["hold_min_peak_ratio"] or (f2r and ft["ratio2"] < CFG["hold_min_peak_ratio"]):
                 reasons.append("봉우리 약함")
+                codes.append("WEAK_PEAK")
             if np.isnan(rec["x"][s0:s1]).mean() > CFG["hold_max_nan"]:
                 reasons.append("결측")
+                codes.append("MISSING")
             if CFG["hold_saturation_ms2"] and np.nanmax(np.abs(rec["x"][p:s1])) >= CFG["hold_saturation_ms2"]:
                 reasons.append("센서 포화")
+                codes.append("SATURATION")
             rows.append({"rec": k, "file": rec["file"], "bridge": rec["bridge"], "date": str(rec["date"]),
                          "damage_level": int(rec["damage_level"]), "reassembled": int(rec["reassembled"]),
                          "temperature_c": rec["temperature_c"], "pretest": int(rec["pretest"]), "impact": j,
                          "impact_s": p / rec["fs"], "decay_s": length_s, **ft,
-                         "hold": bool(reasons), "hold_reason": "; ".join(reasons)})
+                         "hold": bool(reasons), "hold_reason": "; ".join(reasons), "hold_code": ";".join(codes)})
     return pd.DataFrame(rows)
 
 
@@ -199,6 +214,7 @@ def judge(T):
         if len(days) < CFG["baseline_days"] + 1:
             T.loc[g.index, "hold"] = True
             T.loc[g.index, "hold_reason"] = f"정상 날짜 {len(days)}일 < {CFG['baseline_days'] + 1}일 (기준 + 시험)"
+            T.loc[g.index, "hold_code"] = "INSUFFICIENT_DAYS"
             continue
         bdays = days[:CFG["baseline_days"]]
         base = g[g.date.isin(bdays) & (g.damage_level == 0) & ~g.hold]
@@ -228,7 +244,7 @@ def to_common(T, bases):
         "dataset": "hw_" + T.bridge.str.lower(), "experiment_id": T.file.str.replace(r"\.csv$", "", regex=True),
         "window_start_us": (T.impact_s * 1e6).round().astype("int64"), "ai1_model": "B2_HW_FREEDECAY_FREQ",
         "ai1_model_version": CFG["version"], "ai1_apply_mode": "②기준보정", "ai1_baseline_id": T.bridge.map(bid).fillna(""),
-        "anomaly_score": T.score_pct, "ai1_threshold": T.threshold_pct, "hold": T.hold, "hold_reason": T.hold_reason,
+        "anomaly_score": T.score_pct, "ai1_threshold": T.threshold_pct, "hold": T.hold, "hold_reason": T.hold_reason, "hold_code": T.hold_code,
         "top_sensor": np.where(T.d_f1_pct.abs() >= T.d_f2_pct.abs(), "f1 (S1+S2)", "f2 (S1)"), "ai1_role": T.role,
         "ai1_validation": "HW 판정", "ind_f1_hz": T.f1, "ind_f2_hz": T.f2, "ind_d_f1_pct": T.d_f1_pct,
         "ind_d_f2_pct": T.d_f2_pct, "ind_decay_s": T.decay_s, "ind_peak_ratio1": T.ratio1})
@@ -338,7 +354,7 @@ if __name__ == "__main__":
             "# B2 HW 적용 합성 시연 (검증 아님)", "",
             "`python src/ai1_hw_b2.py --demo` 로 만든 합성 데이터 결과. 실제 HW 계측이 아니다.", "",
             "- 합성 조건: BOX f1 35Hz·f2/f1 4.0, TRUSS f1 48Hz·f2/f1 2.5, fs 400Hz, 날짜 간 ±0.2%, 손상 1단계 −1.5%, 2단계 −4%",
-            "- 날짜: 기준 2026-12-04·05 (각 10회), 다른 날 정상 12-06 (20회), 손상 12-07 (단계별 10회). 교량마다 충격 80회",
+            "- 날짜: 기준 2026-12-04·05 (각 10회), 다른 날 정상 12-06 (20회), 손상 12-07 (단계별 10회). 교량마다 충격 60회 판정",
             "- `dataset` = demo_hw_box / demo_hw_truss, `ai1_validation` = 합성 시연 (검증 아님)",
             "- 정답 표 `experiment_labels.csv`: bridge, date, damage_level, damage_state(normal/damage), reassembled, temperature_c", ""]),
             encoding="utf-8")
