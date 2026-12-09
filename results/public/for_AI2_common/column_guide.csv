@@ -1,0 +1,36 @@
+﻿열 이름,설명,단위,모델
+dataset,데이터셋,,공통
+experiment_id,실험 ID (기존 AI② 전달 파일과 같은 중립 ID). 키 = experiment_id + window_start_us,,공통
+window_start_us,판정 단위 시작 시각. 측정 하나를 한 번 판정하는 모델은 측정 시작 시각,µs,공통
+ai1_model,전문 모델 ID (예: B2_OLDADA_FREEDECAY_FREQ),,공통
+ai1_model_version,모델 설정 버전. 점수 체계가 바뀌면 바뀜,,공통
+ai1_apply_mode,적용 방식: origin = 원 교량 개발 시험 / ①직접 / ②기준보정 / ③재학습 / ④판정보류,,공통
+ai1_baseline_id,정상 기준 ID. baselines.csv 에서 기준 측정·기간 확인,,공통
+anomaly_score,"모델 원 점수 (모델마다 의미 다름, column_guide 참고)",모델별,공통
+ai1_threshold,그 모델의 임계값,모델별,공통
+score_ratio,anomaly_score ÷ ai1_threshold. 1 초과 = 이상. 모델이 다르면 같은 값이 같은 위험을 뜻하지 않음,,공통
+ai1_anomaly,이상 판정 (True/False). 판정 보류면 비움,,공통
+ai1_status,판정 유효 / 판정 보류,,공통
+hold,판정 보류 여부,,공통
+hold_reason,보류 이유 (보류 아니면 비움),,공통
+top_sensor,점수를 정한 지표·센서,,공통
+ai1_role,AI① 평가 역할: train(기준) / calib / test_normal / damage / report. 정답은 experiment_labels.csv,,공통
+ai1_validation,모델 검증 상태 (조건표): 개발 시험 / 참고용 / 통과 못 함,,공통
+ind_*,"모델이 쓴 지표값 (모델마다 다름, column_guide 참고)",모델별,공통
+anomaly_score,AR(5) 계수의 마할라노비스 거리 제곱 (10.24초 Window),,A1_HBTA_ARMSD
+ai1_model_version,"1.0-40ch / 1.0-2sensor + R1·R2(같은 날 정상) / R3(다른 날 정상, 기준은 UDS1만)",,A1_HBTA_ARMSD
+anomaly_score,"max(|Δf_a|, |Δf_b|), 가진 조건별 기준 대비 고유진동수 변화율 (측정 1개 판정)",%,A2_HBTA_FREQ
+ind_excitation,가진 조건 (위치_방식_방향). 같은 조건끼리만 비교,,A2_HBTA_FREQ
+anomaly_score,"|Δf|, 횡방향 가진 1차 횡 모드(약 3.1Hz) 변화율 (측정 1개 판정)",%,A3_HBTA_LATERAL_FREQ
+ind_peak_ratio,탐색 대역 최대값 ÷ 중앙값 (3 미만이면 판정 보류),,A3_HBTA_LATERAL_FREQ
+anomaly_score,"1 − TAC, 세 센서 쌍 평균 (10분 묶음, 크기 |T|)",,E1_MOESA_TAC
+window_start_us,측정 시작 + 묶음 순번 × 10분 (유효 구간 기준이라 근사),µs,E1_MOESA_TAC
+anomaly_score,"MEWMA T² (조건부 PCA 재구성 변형률, 1시간)",,D1_LUMO_CPCA_MEWMA
+ind_outside_phase1_temp,학습 기간 온도 범위 밖 시간,,D1_LUMO_CPCA_MEWMA
+anomaly_score,"max(|Δf1|, |Δf2|), 정상 기준 대비 고유진동수 변화율",%,B2_OLDADA_FREEDECAY_FREQ
+ind_f1_hz / ind_f2_hz,"자유 감쇠 1·2차 고유진동수 (f1: A1+A3, f2: A1)",Hz,B2_OLDADA_FREEDECAY_FREQ
+ind_d_f1_pct / ind_d_f2_pct,"기준 대비 변화율 (부호 있음, 음수 = 낮아짐)",%,B2_OLDADA_FREEDECAY_FREQ
+anomaly_score,"max(|Z_SG9|, |Z_SG10|), 기온 보정 재하 응답의 표준화 잔차",σ,C1_VAN_OPENING_STRAIN
+ind_open_sg9_um / ind_open_sg10_um,완전 열림 − 닫힘 변형률 (같은 자중 재하 응답),µm/m,C1_VAN_OPENING_STRAIN
+ind_z_sg9 / ind_z_sg10,기온 보정 뒤 Z (부호 있음),σ,C1_VAN_OPENING_STRAIN
+ind_temp_c,닫힘 구간 기온,°C,C1_VAN_OPENING_STRAIN
