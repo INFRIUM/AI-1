@@ -78,3 +78,7 @@ models/
 results/real/
 results/public_raw/
 results/public_deg/
+
+# HW 실측 충격 파일 받는 곳, AI① 전송 기록 (커밋하지 않음)
+data/hw_inbox/
+results/hw/b2_messages/
