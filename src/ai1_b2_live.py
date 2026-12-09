@@ -27,8 +27,9 @@ from pathlib import Path
 import numpy as np
 from scipy import signal
 
+import ai1_console as C
 import ai1_hw_b2 as B2
-from ai1_b2_messages import URL, ai1_status, b2_result, deliver, now_utc
+from ai1_b2_messages import URL, ai1_status, b2_result, deliver
 from config import ROOT
 
 STATE = ROOT / "results" / "hw" / "b2_messages" / "processed.json"
@@ -90,6 +91,10 @@ def process_folder(folder, done, resend=False):
 
 
 def main(argv):
+    import threading
+
+    import ai1_shock
+
     watch = Path(argv[argv.index("--watch") + 1]) if "--watch" in argv else ROOT / "data" / "hw_inbox"
     bridges = {}
     for i, a in enumerate(argv):
@@ -107,14 +112,27 @@ def main(argv):
     watch.mkdir(parents=True, exist_ok=True)
     done = set(json.loads(STATE.read_text(encoding="utf-8"))) if STATE.exists() else set()
     last = {b: {} for b in bridges}
-    print(f"AI① 실행기 시작 | 감시 폴더 {watch} | 교량 {bridges} | 전송 {'→ ' + URL if URL else '주소 없음 → outbox 파일'}", flush=True)
+    C.say(f"AI① 실행기 시작 | 교량 {bridges} | 전송 {'→ ' + URL if URL else '주소 없음 → outbox 파일'}")
+    C.say(f"충격 결과 AI② 전송 {'켜짐' if os.environ.get('AI1_SHOCK_SEND') == '1' else '꺼짐 (.env.ai1 AI1_SHOCK_SEND=1 이면 켜짐)'} | 끄기 Ctrl+C")
     srv, tunnel = start_ingest(once, watch)
+    stop_shock_sender = threading.Event()
+    if srv:
+        threading.Thread(
+            target=ai1_shock.run_sender,
+            args=(stop_shock_sender, C.say),
+            daemon=True,
+        ).start()
+        threading.Thread(target=C.run, args=(stop_shock_sender, list(bridges.values())), daemon=True).start()
     next_status = 0.0
     try:
         _loop(watch, bridges, done, last, once, resend, next_status)
+    except KeyboardInterrupt:
+        C.say("실행기 종료")
     finally:
+        stop_shock_sender.set()
         if srv:
             srv.shutdown()
+            ai1_shock.flush(C.say, now=float("inf"))          # 진행 중이던 충격도 기록 (다음에 켤 때 전송)
         if tunnel:
             tunnel.terminate()
 
@@ -129,18 +147,18 @@ def start_ingest(once, watch):
     import ai1_ingest
     port = int(os.environ.get("AI1_INGEST_PORT", "8010"))
     ai1_ingest.INBOX = Path(watch)                         # 받은 충격을 실행기 감시 폴더에 저장
-    srv = ai1_ingest.start(port=port, log=lambda m: print(f"[{now_utc()}] {m}", flush=True))
-    print(f"HW 수신 서버 켜짐 | http://<이 PC>:{port}/api/v1/b2/impacts", flush=True)
+    srv = ai1_ingest.start(port=port, log=C.say)
+    C.say(f"HW 수신 서버 켜짐 | http://<이 PC>:{port}/api/v1/b2/impacts")
     domain = os.environ.get("AI1_NGROK_DOMAIN", "").strip()
     tunnel = None
     if domain:
         exe = os.environ.get("AI1_NGROK_EXE", "").strip() or shutil.which("ngrok")     # PATH 에 없으면 .env.ai1 의 AI1_NGROK_EXE
         if not exe:
-            print("ngrok 을 찾을 수 없음: 설치 후 다시 실행 (수신 서버는 이 PC 안에서만 열림)", flush=True)
+            C.say("ngrok 을 찾을 수 없음: 설치 후 다시 실행 (수신 서버는 이 PC 안에서만 열림)")
         else:
             tunnel = subprocess.Popen([exe, "http", f"--url={domain}", str(port), "--log=stdout", "--log-level=warn"],
                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            print(f"ngrok 외부 주소 | https://{domain}/api/v1/b2/impacts  (HW 에 이 주소 전달)", flush=True)
+            C.say(f"ngrok 외부 주소 | https://{domain}")
     return srv, tunnel
 
 
@@ -152,7 +170,7 @@ def _loop(watch, bridges, done, last, once, resend, next_status):
             try:
                 msgs, ids = process_folder(man.parent, done, resend)
             except SystemExit as e:
-                print(f"[{now_utc()}] {man.parent.name}: 읽기 실패 - {e}", flush=True)
+                C.say(f"{man.parent.name}: 읽기 실패 - {e}")
                 continue
             if not msgs:
                 continue
@@ -160,10 +178,11 @@ def _loop(watch, bridges, done, last, once, resend, next_status):
             for m in msgs:
                 last.setdefault(m["bridge"], {}).update({"impact_event_id": m["impact_event_id"], "impact_at": m["impact_at"],
                                                         "bridge_id": m["bridge_id"]})
-                print(f"[{now_utc()}] B2_RESULT {m['bridge']} {m['impact_event_id']} impact_at={m['impact_at']} "
-                      f"f1={m['ind_f1_hz'] and round(m['ind_f1_hz'], 2)}Hz decay={m['ind_decay_s'] and round(m['ind_decay_s'], 1)}s "
-                      f"hold={m['hold_code']}", flush=True)
-            print(f"   전송 결과 {r}", flush=True)
+                verdict = f"판정 보류 ({m['hold_code']})" if m["hold"] else ("이상" if m["ai1_anomaly"] else "정상")
+                C.info["b2"] += 1
+                C.say(f"[B2] {verdict} | {m['bridge']} 충격 {m['impact_at']} | f1 {m['ind_f1_hz'] and round(m['ind_f1_hz'], 2)}Hz "
+                      f"자유 진동 {m['ind_decay_s'] and round(m['ind_decay_s'], 1)}초 | {m['impact_event_id']}")
+            C.say(f"[B2] AI② 전송 {'실패' if r['failed'] else '완료' if r['sent'] else '대기 (주소 없음)'} {r}")
             if r["failed"] == 0:
                 done.update(ids)
                 STATE.parent.mkdir(parents=True, exist_ok=True)
@@ -173,8 +192,11 @@ def _loop(watch, bridges, done, last, once, resend, next_status):
             for b, bid in bridges.items():
                 st = ai1_status(b, "BASELINE_COLLECTING", B2.CFG["version"], last=last.get(b), bridge_id=bid)
                 r = deliver([st])
-                print(f"[{st['status_at']}] AI1_STATUS {b} ({bid}) {st['ai1_state']} {r}", flush=True)
+                if URL:
+                    C.ai2_result(r["failed"] == 0)
             next_status = time.time() + STATUS_EVERY_S
+        import ai1_shock
+        ai1_shock.flush(C.say)     # 끝난 충격 이벤트 기록
         if once:
             break
         time.sleep(SCAN_EVERY_S)

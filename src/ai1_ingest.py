@@ -109,13 +109,21 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.rstrip("/") == "/api/health":
             return self.reply(200, {"status": "ok"})
+        if self.path.rstrip("/") == "/api/v1/live/status":
+            if not self.token or self.headers.get("Authorization", "") != f"Bearer {self.token}":
+                return self.reply(401, {"detail": "토큰 없음 또는 불일치"})
+            import ai1_shock
+            return self.reply(200, ai1_shock.status())
         self.reply(404, {"detail": "not found"})
 
     def do_POST(self):
-        if self.path.rstrip("/") != "/api/v1/b2/impacts":
+        path = self.path.rstrip("/")
+        if path not in ("/api/v1/b2/impacts", "/api/v1/live/summary"):
             return self.reply(404, {"detail": "not found"})
         if not self.token or self.headers.get("Authorization", "") != f"Bearer {self.token}":
             return self.reply(401, {"detail": "토큰 없음 또는 불일치"})
+        if path == "/api/v1/live/summary":
+            return self.live_summary()
         try:
             n = int(self.headers.get("Content-Length", "0"))
             if n <= 0 or n > MAX_BYTES:
@@ -139,6 +147,27 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(422, {"detail": [{"field": "meta", "msg": "JSON 아님"}]})
         except Exception as e:  # noqa: BLE001
             Handler.log(f"[수신] 503 {type(e).__name__}: {e}")
+            return self.reply(503, {"detail": "잠시 처리할 수 없음, 다시 보내 주세요"})
+
+    def live_summary(self):
+        """1초 요약값 (JSON 객체 또는 배열) → 충격 감지 (ai1_shock)"""
+        import ai1_shock
+        try:
+            n = int(self.headers.get("Content-Length", "0"))
+            if n <= 0 or n > 1024 * 1024:
+                return self.reply(422, {"detail": [{"field": "body", "msg": f"크기 {n} 바이트"}]})
+            body = json.loads(self.rfile.read(n).decode("utf-8"))
+            recs = body if isinstance(body, list) else [body]
+            errs = [dict(e, index=i) for i, r in enumerate(recs) for e in ai1_shock.validate(r if isinstance(r, dict) else {})]
+            if errs:
+                Handler.log(f"[1초값] 422 {errs[:3]}")
+                return self.reply(422, {"detail": errs})
+            res = [ai1_shock.judge(r, Handler.log) for r in recs]
+            return self.reply(201, {"status": "received", "count": len(res), "results": res})
+        except json.JSONDecodeError:
+            return self.reply(422, {"detail": [{"field": "body", "msg": "JSON 아님"}]})
+        except Exception as e:  # noqa: BLE001
+            Handler.log(f"[1초값] 503 {type(e).__name__}: {e}")
             return self.reply(503, {"detail": "잠시 처리할 수 없음, 다시 보내 주세요"})
 
 

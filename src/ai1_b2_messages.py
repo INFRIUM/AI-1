@@ -60,6 +60,23 @@ def now_utc():
     return iso_utc(datetime.now(timezone.utc))
 
 
+def shock_event(event):
+    """확정된 충격 기록을 AI② 계약 형식으로 변환한다."""
+    event_key = json.dumps([event["bridge_id"], event["start_at"]])
+    event_id = str(uuid.uuid5(uuid.NAMESPACE_URL, f"ai1:shock:{event_key}"))
+    fields = ("bridge", "bridge_id", "start_at", "end_at", "duration_s",
+              "max_peak_g", "threshold_g", "score_ratio", "top_sensor")
+    return {
+        "message_type": "SHOCK_EVENT",
+        "shock_event_id": event_id,
+        **{key: event[key] for key in fields},
+        "ai1_model": "SHOCK",
+        "ai1_model_version": "1.0",
+        "judged_at": event.get("judged_at", event["end_at"]),
+        "demo": False,
+    }
+
+
 def _num(v):
     return None if v is None or (isinstance(v, float) and np.isnan(v)) or pd.isna(v) else float(v)
 
