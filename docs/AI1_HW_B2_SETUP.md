@@ -80,3 +80,6 @@
 - **AI② 실시간 전송** (`src/ai1_b2_messages.py`): `B2_RESULT`(판정 직후, 정상·이상·보류 모두), `AI1_STATUS`(10초, `ai1_state` = OK / BASELINE_COLLECTING / ERROR). JSON HTTP POST, 주소·토큰은 환경변수 `AI2_B2_URL`, `AI2_B2_TOKEN`. 주소가 없으면 `results/hw/b2_messages/outbox.jsonl`에 쌓는다. 재전송 1·2·4…초(최대 60초), 4xx는 재전송 안 함.
   - 점검: `python src/ai1_b2_messages.py --test` (로컬 가짜 서버: 503 재전송, 중복 200, 422, 인증 헤더, 합성 120건 시간순) — 통과.
 - 남은 일: 운영용 파일 수신 주소(`POST /api/v1/b2/impacts`), 사전 데이터로 설정 고정.
+- **센서 1개 허용 (2026-12-10, #27 7555892179):** 파형 CSV에 S1 열만 있으면 S1만으로 f1·f2를 구한다(`top_sensor` = `f1 (S1)`). HW 코드가 현재 MPU-6050 1개 기준이라 첫 시험은 S1(150mm)만일 수 있다. 센서 구성이 바뀌면 같은 기준을 쓰지 않는다.
+- **`bridge_id` 통과:** manifest의 BE 교량 ID를 결과 파일·정답 표·`B2_RESULT`에 그대로 넣는다(BE 요청 7555775253).
+- 점검: `--test-v2`에 센서 1개 + `bridge_id` 경우 추가 — 통과.

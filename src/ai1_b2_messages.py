@@ -63,6 +63,7 @@ def b2_result(row, judged_at=None):
         "message_id": f"ai1-{ev}-{row.get('ai1_model_version', '')}",       # 재전송해도 같은 값
         "impact_event_id": ev,
         "bridge": str(row["dataset"]).replace("demo_", "").replace("hw_", "").upper(),
+        "bridge_id": "" if pd.isna(row.get("bridge_id")) else str(row.get("bridge_id", "")),   # BE 교량 ID, HW 값 그대로
         "ai1_model": row.get("ai1_model", "B2_HW_FREEDECAY_FREQ"),
         "ai1_model_version": str(row.get("ai1_model_version", "")),
         "ai1_baseline_id": str(row.get("ai1_baseline_id", "")),

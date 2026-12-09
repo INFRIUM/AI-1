@@ -85,13 +85,16 @@ def load_folder(folder):
     if miss:
         raise SystemExit(f"manifest.csv 열 없음: {sorted(miss)}")
     for c, v in (("reassembled", 0), ("temperature_c", np.nan), ("impact_times_s", ""), ("pretest", 0),
-                 ("accel_unit", "m/s2"), ("fs_hz", np.nan), ("impact_event_id", ""), ("impact_at", ""), ("start_time", "")):
+                 ("accel_unit", "m/s2"), ("fs_hz", np.nan), ("impact_event_id", ""), ("impact_at", ""), ("start_time", ""), ("bridge_id", "")):
         if c not in man:
             man[c] = v
     recs = []
     for _, m in man.iterrows():
         d = pd.read_csv(folder / m.file)
-        x = np.stack([d[CFG["cols"][s].format(a=CFG["axis"])].to_numpy(float) for s in SENSORS], axis=1)
+        used = [s for s in SENSORS if CFG["cols"][s].format(a=CFG["axis"]) in d]
+        if "S1" not in used:
+            raise SystemExit(f"{m.file}: S1 열({CFG['cols']['S1'].format(a=CFG['axis'])})이 없음. 센서가 1개면 S1(L/4)로 보내 주세요")
+        x = np.stack([d[CFG["cols"][s].format(a=CFG["axis"])].to_numpy(float) for s in used], axis=1)   # 열 0 = S1
         unit = str(m.accel_unit).strip().lower()
         if unit == "g":
             x = x * 9.80665                                  # g → m/s² (포화 기준 hold_saturation_ms2 와 단위를 맞춤)
@@ -119,7 +122,8 @@ def load_folder(folder):
             t0_abs = (st.tz_localize("UTC") if st.tzinfo is None else st.tz_convert("UTC"))
         if str(m.date) in ("", "nan") and t0_abs is not None:
             m["date"] = t0_abs.strftime("%Y-%m-%d")
-        recs.append({**m.to_dict(), "x": x, "fs": float(fs), "impacts_given": imp, "t0_abs": t0_abs, "n_gap": n_gap})
+        recs.append({**m.to_dict(), "x": x, "fs": float(fs), "impacts_given": imp, "t0_abs": t0_abs, "n_gap": n_gap,
+                     "sensors_used": "+".join(used)})
     return recs
 
 
@@ -237,6 +241,8 @@ def impacts_table(recs):
             ev = str(rec.get("impact_event_id", "")) if str(rec.get("impact_event_id", "")) not in ("", "nan") else ""
             at = (rec["t0_abs"] + pd.Timedelta(seconds=p / rec["fs"])) if rec.get("t0_abs") is not None else None
             rows.append({"rec": k, "file": rec["file"], "bridge": rec["bridge"], "date": str(rec["date"]),
+                         "bridge_id": "" if str(rec.get("bridge_id", "")) in ("", "nan") else str(rec["bridge_id"]),
+                         "sensors_used": rec.get("sensors_used", "S1+S2"),
                          "impact_event_id": ev if j == 0 or not ev else f"{ev}-{j}",
                          # HW 가 준 impact_at 은 바꾸지 않고 그대로 (팀 합의 #27). 없을 때만 파일 시작 시각 + 충격 위치로 계산
                          "impact_at": (str(rec["impact_at"]) if j == 0 and str(rec.get("impact_at", "")) not in ("", "nan")
@@ -289,7 +295,8 @@ def to_common(T, bases):
         "window_start_us": (T.impact_s * 1e6).round().astype("int64"), "ai1_model": "B2_HW_FREEDECAY_FREQ",
         "ai1_model_version": CFG["version"], "ai1_apply_mode": "②기준보정", "ai1_baseline_id": T.bridge.map(bid).fillna(""),
         "anomaly_score": T.score_pct, "ai1_threshold": T.threshold_pct, "hold": T.hold, "hold_reason": T.hold_reason, "hold_code": T.hold_code,
-        "top_sensor": np.where(T.d_f1_pct.abs() >= T.d_f2_pct.abs(), "f1 (S1+S2)", "f2 (S1)"), "ai1_role": T.role,
+        "top_sensor": np.where(T.d_f1_pct.abs() >= T.d_f2_pct.abs(), "f1 (" + T.sensors_used + ")", "f2 (S1)"), "ai1_role": T.role,
+        "bridge_id": T.bridge_id,
         "ai1_validation": "HW 판정", "impact_event_id": T.impact_event_id, "impact_at": T.impact_at, "ind_f1_hz": T.f1, "ind_f2_hz": T.f2, "ind_d_f1_pct": T.d_f1_pct,
         "ind_d_f2_pct": T.d_f2_pct, "ind_decay_s": T.decay_s, "ind_peak_ratio1": T.ratio1})
     out["score_ratio"] = out.anomaly_score / out.ai1_threshold
@@ -298,6 +305,7 @@ def to_common(T, bases):
     labels = T[["bridge", "date", "damage_level", "reassembled", "temperature_c"]].assign(
         dataset="hw_" + T.bridge.str.lower(), experiment_id=out.experiment_id,
         window_start_us=out.window_start_us, source_record=T.file, impact_event_id=T.impact_event_id, impact_at=T.impact_at,
+        bridge_id=T.bridge_id, sensors_used=T.sensors_used,
         damage_state=np.where(T.damage_level == 0, "normal", "damage")).drop_duplicates()
     return out, labels
 
@@ -310,8 +318,8 @@ def pretest_report(recs):
         pk = detect_impacts(x, fs)
         for j, p in enumerate(pk):
             seg = x[p + int(0.02 * fs): p + int(min(CFG["decay_max_s"], (pk[j + 1] - p) / fs if j + 1 < len(pk) else 1e9) * fs)]
-            env = np.abs(signal.hilbert(signal.detrend(np.nan_to_num(seg[:, 1]))))
-            noise = np.median(np.abs(x[: max(int(0.5 * fs), 10), 1] - np.median(x[: max(int(0.5 * fs), 10), 1]))) * 1.4826
+            env = np.abs(signal.hilbert(signal.detrend(np.nan_to_num(seg[:, -1]))))
+            noise = np.median(np.abs(x[: max(int(0.5 * fs), 10), -1] - np.median(x[: max(int(0.5 * fs), 10), -1]))) * 1.4826
             above = np.flatnonzero(signal.medfilt(env, 2 * int(0.05 * fs) + 1) > 3 * noise)
             eff = (above[-1] / fs) if len(above) else 0.0
             f, P = signal.welch(signal.detrend(np.nan_to_num(seg), axis=0), fs, nperseg=min(len(seg), int(2 ** np.floor(np.log2(len(seg))))), axis=0)
@@ -404,6 +412,20 @@ if __name__ == "__main__":
         v = out[~out.hold]
         assert (v[v.ai1_role == "test_normal"].ai1_anomaly == False).all() and (v[v.ai1_role == "damage"].ai1_anomaly == True).all()
         print("형식 v2 합성 점검 통과")
+        # 센서 1개(S1만) + bridge_id 통과
+        man = pd.read_csv(tmp / "manifest.csv")
+        man["bridge_id"] = "BRIDGE_DEV"
+        man.to_csv(tmp / "manifest.csv", index=False)
+        for f in man.file:
+            pd.read_csv(tmp / f).drop(columns=["S2_z"]).to_csv(tmp / f, index=False)
+        recs = load_folder(tmp)
+        T, bases = judge(impacts_table(recs))
+        out, labels = to_common(T, bases)
+        v = out[~out.hold]
+        print("센서 1개:", out.groupby(["ai1_role", "ai1_status"]).size().to_dict(), "| top_sensor", out.top_sensor.unique())
+        assert {r["sensors_used"] for r in recs} == {"S1"} and (out.bridge_id == "BRIDGE_DEV").all() and (labels.bridge_id == "BRIDGE_DEV").all()
+        assert (v[v.ai1_role == "test_normal"].ai1_anomaly == False).all() and (v[v.ai1_role == "damage"].ai1_anomaly == True).all()
+        print("센서 1개·bridge_id 점검 통과")
         sys.exit()
     if "--test" in sys.argv:
         import tempfile
